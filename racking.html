@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>E2 Racking Deck</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+body{margin:0}
+/* Layout: 3D model left (sticky on desktop), spec sheet right; stacks on phones */
+:root{
+  --bg:#f3f4f6; --panel:#ffffff; --fg:#14213a; --muted:#5b6478; --line:#d9dde5;
+  --navy:#212D45; --gold:#FFC03D; --blue:#1D5BBF; --warn:#9a5b00; --warnbg:#fff4dc;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0e1420;--panel:#162033;--fg:#e8ecf4;--muted:#9aa5bb;--line:#2a3650;--warn:#ffc96b;--warnbg:#2b2412;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1420;--panel:#162033;--fg:#e8ecf4;--muted:#9aa5bb;--line:#2a3650;--warn:#ffc96b;--warnbg:#2b2412;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:1500px;margin:0 auto}
+@media (max-width:900px){.wrap{grid-template-columns:1fr}}
+.stage{position:sticky;top:12px;align-self:start;background:var(--navy);border-radius:10px;overflow:hidden;min-width:0}
+@media (max-width:900px){.stage{position:relative;top:0}}
+#c{display:block;width:100%;height:min(72vh,720px)}
+@media (max-width:900px){#c{height:420px}}
+.bar{display:flex;flex-wrap:wrap;gap:6px;padding:10px;background:#1a2438}
+.bar button{font:500 13px var(--body);background:#2b3a58;color:#e8ecf4;border:1px solid #3c4f75;border-radius:6px;padding:6px 10px;cursor:pointer}
+.bar button[aria-pressed="true"]{background:var(--gold);color:#212D45;border-color:var(--gold)}
+.bar button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;padding:8px 12px 12px;background:#1a2438;color:#c9d2e3;font-size:12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.sheet{display:flex;flex-direction:column;gap:16px;min-width:0}
+h1{font:700 28px/1.15 var(--display);margin:0;text-wrap:balance}
+h2{font:700 13px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.lede{color:var(--muted);margin:4px 0 0}
+section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 12px var(--body);color:var(--muted)}
+td.n,th.n{text-align:right;font-family:var(--mono)}
+tr.tot td{font-weight:600;border-bottom:none}
+.big{font:700 34px var(--display);color:var(--blue)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px}
+.kv dt{color:var(--muted)} .kv dd{margin:0;font-family:var(--mono)}
+ul{margin:0;padding-left:18px} li{margin:3px 0}
+.warn{background:var(--warnbg);border-color:transparent}
+.warn h2{color:var(--warn)}
+pre{white-space:pre-wrap;font:13px/1.5 var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;margin:0}
+.copy{font:600 13px var(--body);margin-top:8px;background:var(--blue);color:#fff;border:0;border-radius:6px;padding:7px 12px;cursor:pointer}
+.small{font-size:13px;color:var(--muted)}
+</style>
+
+<div class="wrap">
+  <div class="stage">
+    <canvas id="c" aria-label="3D model of unit E2 with a racking deck at 8 feet"></canvas>
+    <div class="bar" role="toolbar" aria-label="View controls">
+      <button id="v-iso" aria-pressed="true">3/4 view</button>
+      <button id="v-front">From the door</button>
+      <button id="v-top">Plan view</button>
+      <button id="v-under">Under the deck</button>
+      <button id="t-ply" aria-pressed="true">Plywood walk surface</button>
+      <button id="t-box" aria-pressed="true">Boxes on deck</button>
+      <button id="t-wall" aria-pressed="true">Walls</button>
+    </div>
+    <div class="legend">
+      <span><i style="background:#1D5BBF"></i>Uprights (15)</span>
+      <span><i style="background:#FFC03D"></i>8 ft beams (26)</span>
+      <span><i style="background:#9aa3b5"></i>Wire decks (20)</span>
+      <span><i style="background:#c9a46a"></i>Plywood (buy local)</span>
+      <span><i style="background:#3fa37a"></i>Machines (placeholder sizes)</span>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <header>
+      <p class="small"><a href="./" style="color:var(--blue)">&larr; Back to the Braintree page</a></p>
+      <h1>Unit E2 racking deck</h1>
+      <p class="lede">ReadySpaces Braintree, 550 sq ft. A storage deck at 8 ft built from used pallet racking bought from a Facebook Marketplace seller. Machines work underneath, stairs take boxes up.</p>
+    </header>
+
+    <section>
+      <h2>What we would buy</h2>
+      <table>
+        <thead><tr><th>Item (seller's list)</th><th class="n">Qty</th><th class="n">Each</th><th class="n">Total</th></tr></thead>
+        <tbody>
+          <tr><td>Regular uprights 42" deep (12 of the 16 ft + 3 of the 15 ft)</td><td class="n">15</td><td class="n">$120</td><td class="n">$1,800</td></tr>
+          <tr><td>Regular beams, 8 ft (20 deck + 6 guardrail)</td><td class="n">26</td><td class="n">$45</td><td class="n">$1,170</td></tr>
+          <tr><td>Wire decking 43x46 (2 per bay)</td><td class="n">20</td><td class="n">$35</td><td class="n">$700</td></tr>
+          <tr class="tot"><td>At the seller's asking prices (we offered $2,300)</td><td></td><td></td><td class="n">$3,670</td></tr>
+        </tbody>
+      </table>
+      <p class="small">Skip the teardrop pieces: teardrop beams do not lock into "regular" uprights. Everything above is one style.</p>
+    </section>
+
+    <section>
+      <h2>Layout</h2>
+      <dl class="kv">
+        <dt>Unit (scaled off plan Rev C6)</dt><dd>~19.8 ft wide x 31.4 ft deep, front-left corner cut</dd>
+        <dt>Deck</dt><dd>16.75 x 19.5 ft = ~327 sq ft at 8 ft</dd>
+        <dt>Grid</dt><dd>3 frame lines x 5 back-to-back rows, 2 bays of 8 ft</dd>
+        <dt>Under the deck</dt><dd>2 tunnels, each ~7.9 ft wide x 19.5 ft long, ~7.6 ft headroom</dd>
+        <dt>Front work zone</dt><dd>~11.7 ft deep, open to the ceiling</dd>
+        <dt>Stairs</dt><dd>right wall, front zone, landing on the deck's right bay</dd>
+      </dl>
+      <p class="small">Why not wall to wall: pallet frames are braced panels, so every frame line is a wall underneath. Two 8 ft tunnels give the Tajima and sewing tables usable room; the front zone keeps the door, stairs and packing table clear.</p>
+    </section>
+
+    <section>
+      <h2>Not on her list, buy separately</h2>
+      <ul>
+        <li>Row spacers, 24 (4 gaps x 3 frame lines x 2 each). Ask the seller first.</li>
+        <li>Beam safety clips, 52 (2 per beam end).</li>
+        <li>3/4 in plywood, ~11 sheets 4x8, screwed over the wire decks so it can be walked on.</li>
+        <li>Stairs, 8 ft rise, about 36 in wide (the $400 used set if the rise fits).</li>
+        <li>Self-closing safety gate at the top of the stairs, plus chain or netting on the open deck edges.</li>
+        <li>Floor anchors, 30 (only if ReadySpaces allows drilling).</li>
+      </ul>
+    </section>
+
+    <section class="warn">
+      <h2>Check before buying</h2>
+      <ul>
+        <li>Wire decking is rated for boxes, not people. The plywood overlay is the minimum; a people-rated rack deck normally gets an engineer's sign-off.</li>
+        <li>Massachusetts usually treats a storage platform as a structure that needs a building permit, and a solid deck can block the ceiling sprinklers so the area underneath loses coverage. Ask Brett what ReadySpaces allows (alterations, anchoring, deck over 8 ft) before money changes hands.</li>
+        <li>Clear height: the 16 ft uprights only fit if E2 has 16 ft plus about 18 in under the sprinkler heads. The unit walls appear to stop below the roof; measure on Dec 1.</li>
+        <li>Dimensions are scaled from the floor plan, not measured. Tape the width first: the layout needs ~16.75 ft plus the stair.</li>
+        <li>The machines in the model are placeholder sizes until we confirm the Tajima model.</li>
+      </ul>
+    </section>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+const W=19.8, D=31.4, POST=0.25, BAY=8, DEP=3.5, GAP=0.5, ROWS=5, DECK=8, BACKCLR=0.15;
+const canvas=document.getElementById('c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.shadowMap.enabled=true;
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0x212D45);
+const cam=new THREE.PerspectiveCamera(45,1,0.1,500);
+const controls=new THREE.OrbitControls(cam,canvas); controls.enableDamping=true;
+scene.add(new THREE.HemisphereLight(0xffffff,0x334466,0.75));
+const sun=new THREE.DirectionalLight(0xffffff,0.7); sun.position.set(30,45,-10); sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048); Object.assign(sun.shadow.camera,{left:-30,right:30,top:30,bottom:-30}); scene.add(sun);
+
+// model coords: x = across (0 = left wall), z = depth from front wall (into the unit). Three: z_three = -z
+const M=c=>new THREE.MeshStandardMaterial({color:c,roughness:.7,metalness:.1});
+function box(w,h,d,x,y,z,mat,parent){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,-z);m.castShadow=true;m.receiveShadow=true;(parent||scene).add(m);return m;}
+function label(text,x,y,z,size){const cv=document.createElement('canvas');cv.width=512;cv.height=96;const g=cv.getContext('2d');
+ g.fillStyle='rgba(20,33,58,.85)';g.fillRect(0,0,512,96);g.fillStyle='#FFC03D';g.font='600 40px Inter, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(text,256,50);
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false}));s.scale.set((size||4)*1,(size||4)*96/512,1);s.position.set(x,y,-z);s.renderOrder=10;scene.add(s);return s;}
+
+// floor polygon (unit outline)
+const pts=[[7.2,0],[7.2,6.6],[0,13.4],[0,D],[W,D],[W,0]];
+const shape=new THREE.Shape(); pts.forEach((p,i)=>i?shape.lineTo(p[0],p[1]):shape.moveTo(p[0],p[1]));
+const floor=new THREE.Mesh(new THREE.ShapeGeometry(shape),new THREE.MeshStandardMaterial({color:0xb8bcc4,roughness:.95}));
+floor.rotation.x=Math.PI/2; floor.scale.y=1; floor.receiveShadow=true;
+// ShapeGeometry is in XY; rotate so Y(model z) maps to -Z three
+floor.rotation.x=-Math.PI/2; floor.scale.set(1,1,1);
+// after -90deg about X, shape y -> -z three, which is what we want
+scene.add(floor);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.MeshStandardMaterial({color:0x2a3550,roughness:1}));
+ground.rotation.x=-Math.PI/2; ground.position.set(W/2,-0.02,-D/2); ground.receiveShadow=true; scene.add(ground);
+
+// walls
+const walls=new THREE.Group(); scene.add(walls);
+const wallMat=new THREE.MeshStandardMaterial({color:0xdfe3ea,transparent:true,opacity:.28,side:THREE.DoubleSide,depthWrite:false});
+const meshMat=new THREE.MeshStandardMaterial({color:0x9aa3b5,transparent:true,opacity:.18,side:THREE.DoubleSide,wireframe:false,depthWrite:false});
+function wall(a,b,h,mat){const dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz);const m=new THREE.Mesh(new THREE.PlaneGeometry(L,h),mat);
+ m.position.set((a[0]+b[0])/2,h/2,-(a[1]+b[1])/2);m.rotation.y=Math.atan2(dz,dx);walls.add(m);
+ const e=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(L,h)),new THREE.LineBasicMaterial({color:0xc9d2e3,transparent:true,opacity:.5}));e.position.copy(m.position);e.rotation.copy(m.rotation);walls.add(e);}
+wall([7.2,6.6],[0,13.4],10,meshMat); wall([0,13.4],[0,D],10,meshMat); wall([0,D],[W,D],10,meshMat);
+wall([W,D],[W,0],10,wallMat); wall([7.2,0],[7.2,6.6],10,meshMat);
+// front exterior wall: only the short stretch E2 owns
+wall([7.2,0],[W,0],3.2,wallMat);
+
+// racking
+const blue=M(0x1D5BBF), gold=M(0xFFC03D), wire=new THREE.MeshStandardMaterial({color:0x9aa3b5,roughness:.5,metalness:.6,wireframe:true});
+const x0=W-(3*POST+2*BAY);
+const lines=[0,1,2].map(i=>x0+i*(POST+BAY));
+const rows=[...Array(ROWS)].map((_,k)=>{const back=D-BACKCLR-k*(DEP+GAP);return {back,front:back-DEP};});
+const H=[16,16,16,16,16,16,16,16,16,16,16,16,15,15,15];
+let hi=0;
+rows.forEach(r=>lines.forEach(lx=>{
+  const h=H[hi++]; const cx=lx+POST/2;
+  box(POST,h,POST,cx,h/2,r.front+POST/2,blue); box(POST,h,POST,cx,h/2,r.back-POST/2,blue);
+  for(let y=0.5;y<h;y+=4){ box(0.12,0.12,DEP,cx,y,(r.front+r.back)/2,blue); }
+  for(let y=0.5;y+4<=h;y+=4){ // diagonal brace
+    const len=Math.hypot(4,DEP-POST); const m=box(0.1,len,0.1,cx,y+2,(r.front+r.back)/2,blue); m.rotation.x=Math.atan2(DEP-POST,4)*((y/4)%2<1?1:-1);}
+}));
+// deck beams + wire decks
+const ply=new THREE.Group(); scene.add(ply);
+const plyMat=new THREE.MeshStandardMaterial({color:0xc9a46a,roughness:.9});
+rows.forEach(r=>[0,1].forEach(b=>{
+  const xa=lines[b]+POST, xb=lines[b+1], cx=(xa+xb)/2, L=xb-xa;
+  box(L,0.35,0.15,cx,DECK-0.175,r.front+0.08,gold); box(L,0.35,0.15,cx,DECK-0.175,r.back-0.08,gold);
+  [0,1].forEach(j=>{const w=L/2-0.05; const m=box(w,0.05,DEP,xa+w/2+0.025+j*(L/2),DECK+0.02,(r.front+r.back)/2,wire); m.castShadow=false;});
+}));
+// plywood overlay across whole deck
+const zF=rows[ROWS-1].front, zB=rows[0].back;
+box(lines[2]+POST-lines[0],0.06,zB-zF,(lines[0]+lines[2]+POST)/2,DECK+0.08,(zF+zB)/2,plyMat,ply);
+// guardrail beams: front-left bay + back two bays at 9.75 and 11.5
+[9.75,11.5].forEach(y=>{
+  const L=BAY; box(L,0.3,0.15,lines[0]+POST+L/2,y,zF+0.08,gold);
+  [0,1].forEach(b=>box(L,0.3,0.15,lines[b]+POST+L/2,y,zB-0.08,gold));
+});
+// gate at stair top
+box(0.1,3.5,0.1,W-3.2,DECK+1.75,zF,M(0x3fa37a));
+
+// stairs along right wall, low end at the front
+const stairs=new THREE.Group(); scene.add(stairs);
+const treads=12, run=9.5/treads, rise=DECK/treads, sx=W-0.2-1.5;
+for(let i=0;i<treads;i++){ box(3,0.12,run+0.05,sx,(i+1)*rise,zF-9.5+i*run+run/2,M(0x8a93a6),stairs); }
+[sx-1.5,sx+1.5].forEach(x=>{const len=Math.hypot(9.5,DECK);const m=box(0.15,len,0.5,x,DECK/2+0.3,zF-4.75,M(0x6b7489),stairs);m.rotation.x=-Math.atan2(9.5,DECK);});
+
+// machines (placeholders)
+const green=M(0x3fa37a), dark=M(0x2c6e55);
+// Tajima, right tunnel, lengthwise
+const tx=(lines[1]+POST+lines[2])/2;
+box(3,5.5,6.5,tx,2.75,22,green); box(3.2,0.4,6.7,tx,5.7,22,dark);
+// sewing tables, left tunnel
+const lx=(lines[0]+POST+lines[1])/2;
+[15,19.5,24].forEach(z=>{box(2,2.5,4,lx-1.8,1.25,z,green); box(0.6,1,1.2,lx-1.8,3,z,dark);});
+// packing table in front zone
+box(6,3,3,12.5,1.5,6.5,M(0x5f6b84));
+
+// boxes on deck
+const boxes=new THREE.Group(); scene.add(boxes);
+const carton=new THREE.MeshStandardMaterial({color:0xb98a4e,roughness:.85});
+for(let x=lines[0]+0.6;x<lines[2]-1.5;x+=2.1){ for(let z=zF+4.5;z<zB-0.6;z+=1.7){ for(let s=0;s<2;s++){ box(2,1.5,1.6,x+1,DECK+0.86+s*1.52,z,carton,boxes);} } }
+
+// labels
+label('E2  550 sq ft',W/2,13,D/2,6);
+label('Deck at 8 ft',lines[1],DECK+5.2,zF+1,4.5);
+label('Tajima (placeholder)',tx,7.0,17,4.5);
+label('Sewing (placeholder)',lx,4.6,13.5,4.5);
+label('Stairs up',sx,5.5,zF-6,3.2);
+label('Front work zone',11.5,4.2,4,4.5);
+label('Drive-In Door 1 side',3.5,1.2,-2.2,4.5);
+
+// views
+const target=new THREE.Vector3(W/2,4,-D/2);
+const views={
+ 'v-iso':[[W+22,26,8],[W/2,4,-D/2]],
+ 'v-front':[[10,6,10],[11,5,-22]],
+ 'v-top':[[W/2,62,-D/2+0.01],[W/2,0,-D/2]],
+ 'v-under':[[lx,5,-zF+3],[lx+2,4,-D+1]]
+};
+function setView(id){const [p,t]=views[id];cam.position.set(...p);controls.target.set(...t);controls.update();
+ Object.keys(views).forEach(k=>document.getElementById(k).setAttribute('aria-pressed',k===id));}
+Object.keys(views).forEach(k=>document.getElementById(k).addEventListener('click',()=>setView(k)));
+function toggle(id,obj){const b=document.getElementById(id);b.addEventListener('click',()=>{obj.visible=!obj.visible;b.setAttribute('aria-pressed',obj.visible);});}
+toggle('t-ply',ply); toggle('t-box',boxes); toggle('t-wall',walls);
+setView('v-iso');
+
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+window.addEventListener('resize',resize); resize();
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function loop(){controls.update();renderer.render(scene,cam);requestAnimationFrame(loop);})();
+
+})();
+</script>
