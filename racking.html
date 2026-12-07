@@ -1,57 +1,61 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>E2 Racking Deck</title>
+<title>E2 Racking Deck v2</title>
+
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
-body{margin:0}
-/* Layout: 3D model left (sticky on desktop), spec sheet right; stacks on phones */
+/* VOICE: a site plan the family can read on a phone; plain, exact, honest about what is estimated.
+   IDEA: an architect's plan sheet: 3D model on the left, spec sheet on the right.
+   PICTURE: the unit in 3D with the real walls, the landlord's wall racking, both doors and the deck.
+   COLOUR and TYPE: navy stage, our racking blue and gold, the landlord's racking teal and orange as on site.
+   LAYOUT: model sticky on desktop, stacks above the sheet on phones. */
 :root{
   --bg:#f3f4f6; --panel:#ffffff; --fg:#14213a; --muted:#5b6478; --line:#d9dde5;
-  --navy:#212D45; --gold:#FFC03D; --blue:#1D5BBF; --warn:#9a5b00; --warnbg:#fff4dc;
+  --navy:#212D45; --gold:#FFC03D; --blue:#1D5BBF; --warn:#9a5b00; --warnbg:#fff4dc; --newbg:#e8f1ff;
   --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0e1420;--panel:#162033;--fg:#e8ecf4;--muted:#9aa5bb;--line:#2a3650;--warn:#ffc96b;--warnbg:#2b2412;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0e1420;--panel:#162033;--fg:#e8ecf4;--muted:#9aa5bb;--line:#2a3650;--warn:#ffc96b;--warnbg:#2b2412;color-scheme:dark}
-body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0e1420;--panel:#162033;--fg:#e8ecf4;--muted:#9aa5bb;--line:#2a3650;--warn:#ffc96b;--warnbg:#2b2412;--newbg:#15264a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1420;--panel:#162033;--fg:#e8ecf4;--muted:#9aa5bb;--line:#2a3650;--warn:#ffc96b;--warnbg:#2b2412;--newbg:#15264a;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5;overflow-x:clip}
 .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:1500px;margin:0 auto}
 @media (max-width:900px){.wrap{grid-template-columns:1fr}}
-.stage{position:sticky;top:12px;align-self:start;background:var(--navy);border-radius:10px;overflow:hidden;min-width:0}
+.stage{position:sticky;top:12px;align-self:start;background:var(--navy);border-radius:10px;overflow:hidden}
 @media (max-width:900px){.stage{position:relative;top:0}}
 #c{display:block;width:100%;height:min(72vh,720px)}
 @media (max-width:900px){#c{height:420px}}
 .bar{display:flex;flex-wrap:wrap;gap:6px;padding:10px;background:#1a2438}
-.bar button{font:500 13px var(--body);background:#2b3a58;color:#e8ecf4;border:1px solid #3c4f75;border-radius:6px;padding:6px 10px;cursor:pointer}
+.bar button{font:500 13px var(--body);background:#2b3a58;color:#e8ecf4;border:1px solid #3c4f75;border-radius:6px;padding:8px 10px;min-height:36px;cursor:pointer}
 .bar button[aria-pressed="true"]{background:var(--gold);color:#212D45;border-color:var(--gold)}
 .bar button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .legend{display:flex;flex-wrap:wrap;gap:12px;padding:8px 12px 12px;background:#1a2438;color:#c9d2e3;font-size:12px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
-.sheet{display:flex;flex-direction:column;gap:16px;min-width:0}
+.sheet{display:flex;flex-direction:column;gap:16px}
 h1{font:700 28px/1.15 var(--display);margin:0;text-wrap:balance}
-h2{font:700 13px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+h2{font:700 13px var(--display);letter-spacing:.04em;color:var(--muted);margin:0 0 8px}
 .lede{color:var(--muted);margin:4px 0 0}
 section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font:600 12px var(--body);color:var(--muted)}
-td.n,th.n{text-align:right;font-family:var(--mono)}
+td.n,th.n{text-align:right;font-family:var(--mono);white-space:nowrap}
 tr.tot td{font-weight:600;border-bottom:none}
-.big{font:700 34px var(--display);color:var(--blue)}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px}
 .kv dt{color:var(--muted)} .kv dd{margin:0;font-family:var(--mono)}
 ul{margin:0;padding-left:18px} li{margin:3px 0}
 .warn{background:var(--warnbg);border-color:transparent}
 .warn h2{color:var(--warn)}
-pre{white-space:pre-wrap;font:13px/1.5 var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;margin:0}
-.copy{font:600 13px var(--body);margin-top:8px;background:var(--blue);color:#fff;border:0;border-radius:6px;padding:7px 12px;cursor:pointer}
+.new{background:var(--newbg);border-color:transparent}
 .small{font-size:13px;color:var(--muted)}
-</style>
+s{color:var(--muted)}
+</style></head><body>
 
 <div class="wrap">
   <div class="stage">
-    <canvas id="c" aria-label="3D model of unit E2 with a racking deck at 8 feet"></canvas>
+    <canvas id="c" aria-label="3D model of unit E2 with the revised racking deck"></canvas>
     <div class="bar" role="toolbar" aria-label="View controls">
       <button id="v-iso" aria-pressed="true">3/4 view</button>
-      <button id="v-front">From the door</button>
+      <button id="v-front">From the entrance</button>
       <button id="v-top">Plan view</button>
       <button id="v-under">Under the deck</button>
       <button id="t-ply" aria-pressed="true">Plywood walk surface</button>
@@ -59,68 +63,80 @@ pre{white-space:pre-wrap;font:13px/1.5 var(--mono);background:var(--bg);border:1
       <button id="t-wall" aria-pressed="true">Walls</button>
     </div>
     <div class="legend">
-      <span><i style="background:#1D5BBF"></i>Uprights (15)</span>
-      <span><i style="background:#FFC03D"></i>8 ft beams (26)</span>
-      <span><i style="background:#9aa3b5"></i>Wire decks (20)</span>
+      <span><i style="background:#1D5BBF"></i>New uprights (12)</span>
+      <span><i style="background:#FFC03D"></i>New 8 ft beams (16)</span>
+      <span><i style="background:#9aa3b5"></i>Wire decks (14)</span>
+      <span><i style="background:#2f8f7f"></i>ReadySpaces wall racking (theirs, leave alone)</span>
       <span><i style="background:#c9a46a"></i>Plywood (buy local)</span>
       <span><i style="background:#3fa37a"></i>Machines (placeholder sizes)</span>
     </div>
   </div>
 
   <div class="sheet">
+    <p class="small"><a href="./" style="color:var(--blue)">&larr; Back to the Braintree page</a></p>
     <header>
-      <p class="small"><a href="./" style="color:var(--blue)">&larr; Back to the Braintree page</a></p>
-      <h1>Unit E2 racking deck</h1>
-      <p class="lede">ReadySpaces Braintree, 550 sq ft. A storage deck at 8 ft built from used pallet racking bought from a Facebook Marketplace seller. Machines work underneath, stairs take boxes up.</p>
+      <h1>Unit E2 racking deck, revised after move-in</h1>
+      <p class="lede">ReadySpaces Braintree, about 550 sq ft. Redrawn from the Dec 7 move-in photos: a storage deck at 8 ft, now an L shape so the entrance and the back door stay clear.</p>
     </header>
 
+    <section class="new">
+      <h2>What the photos changed</h2>
+      <ul>
+        <li><b>The partition walls hang on ReadySpaces' own racking.</b> Green uprights and orange beams line the left wall, the back wall and the angled corner. They hold the walls up, so we do not load or move them. They take about 2 ft of floor along those walls, so the deck now starts 2 ft further forward.</li>
+        <li><b>The entrance is on the left wall</b>, just past the angled corner, with double doors that swing in. The first plan put the deck's left edge 3 ft from that wall, right where the doors open. The left bay now stops behind the doorway.</li>
+        <li><b>There is a black door on the right wall near the front.</b> The first plan ran the stairs along that wall, across it. The stairs moved to the middle of the unit.</li>
+        <li><b>Only the right and front walls are solid</b> (painted wall and block). Those are the only walls the deck can sit against without touching ReadySpaces' racking.</li>
+      </ul>
+    </section>
+
     <section>
-      <h2>What we would buy</h2>
+      <h2>Revised parts list</h2>
       <table>
-        <thead><tr><th>Item (seller's list)</th><th class="n">Qty</th><th class="n">Each</th><th class="n">Total</th></tr></thead>
+        <thead><tr><th>Item</th><th class="n">Was</th><th class="n">Now</th><th class="n">Each</th><th class="n">Total</th></tr></thead>
         <tbody>
-          <tr><td>Regular uprights 42" deep (12 of the 16 ft + 3 of the 15 ft)</td><td class="n">15</td><td class="n">$120</td><td class="n">$1,800</td></tr>
-          <tr><td>Regular beams, 8 ft (20 deck + 6 guardrail)</td><td class="n">26</td><td class="n">$45</td><td class="n">$1,170</td></tr>
-          <tr><td>Wire decking 43x46 (2 per bay)</td><td class="n">20</td><td class="n">$35</td><td class="n">$700</td></tr>
-          <tr class="tot"><td>At the seller's asking prices (we offered $2,300)</td><td></td><td></td><td class="n">$3,670</td></tr>
+          <tr><td>Regular uprights 42" deep, 16 ft (the 15 ft pieces are no longer needed)</td><td class="n">15</td><td class="n">12</td><td class="n">$120</td><td class="n">$1,440</td></tr>
+          <tr><td>Regular beams, 8 ft (14 deck + 2 guardrail)</td><td class="n">26</td><td class="n">16</td><td class="n">$45</td><td class="n">$720</td></tr>
+          <tr><td>Wire decking 43x46 (2 per bay)</td><td class="n">20</td><td class="n">14</td><td class="n">$35</td><td class="n">$490</td></tr>
+          <tr class="tot"><td>At the seller's asking prices</td><td class="n">$3,670</td><td></td><td></td><td class="n">$2,650</td></tr>
         </tbody>
       </table>
-      <p class="small">Skip the teardrop pieces: teardrop beams do not lock into "regular" uprights. Everything above is one style.</p>
+      <p class="small">The seller's $3,000 counter was for the old list. The same 18% discount on the new list would be about $2,173.</p>
     </section>
 
     <section>
       <h2>Layout</h2>
       <dl class="kv">
-        <dt>Unit (scaled off plan Rev C6)</dt><dd>~19.8 ft wide x 31.4 ft deep, front-left corner cut</dd>
-        <dt>Deck</dt><dd>16.75 x 19.5 ft = ~327 sq ft at 8 ft</dd>
-        <dt>Grid</dt><dd>3 frame lines x 5 back-to-back rows, 2 bays of 8 ft</dd>
-        <dt>Under the deck</dt><dd>2 tunnels, each ~7.9 ft wide x 19.5 ft long, ~7.6 ft headroom</dd>
-        <dt>Front work zone</dt><dd>~11.7 ft deep, open to the ceiling</dd>
-        <dt>Stairs</dt><dd>right wall, front zone, landing on the deck's right bay</dd>
+        <dt>Unit</dt><dd>~19.8 ft wide x 31.4 ft deep, front-left corner cut (scaled off the floor plan)</dd>
+        <dt>Right bay</dt><dd>8.25 ft wide x 19.5 ft long, against the right wall, 5 rows</dd>
+        <dt>Left bay</dt><dd>8.25 ft wide x 7.5 ft, at the back only, 2 rows</dd>
+        <dt>Deck</dt><dd>~223 sq ft at 8 ft (was ~327)</dd>
+        <dt>Under the deck</dt><dd>Tajima tunnel 7.75 ft wide x 19.5 ft, ~7.6 ft headroom; sewing under the left bay</dd>
+        <dt>Stairs</dt><dd>middle of the unit, rising toward the back, landing on the left bay</dd>
+        <dt>Kept clear</dt><dd>entrance and door swing; the black door and a 5 ft zone in front of it</dd>
       </dl>
-      <p class="small">Why not wall to wall: pallet frames are braced panels, so every frame line is a wall underneath. Two 8 ft tunnels give the Tajima and sewing tables usable room; the front zone keeps the door, stairs and packing table clear.</p>
+      <p class="small">Why an L: a full two-bay deck would sit in the entrance. Cutting the left bay back to the last 7.5 ft keeps an 8 ft walkway from the doors to the front work zone, and gives the stairs a straight landing.</p>
     </section>
 
     <section>
-      <h2>Not on her list, buy separately</h2>
+      <h2>Buy separately</h2>
       <ul>
-        <li>Row spacers, 24 (4 gaps x 3 frame lines x 2 each). Ask the seller first.</li>
-        <li>Beam safety clips, 52 (2 per beam end).</li>
-        <li>3/4 in plywood, ~11 sheets 4x8, screwed over the wire decks so it can be walked on.</li>
-        <li>Stairs, 8 ft rise, about 36 in wide (the $400 used set if the rise fits).</li>
-        <li>Self-closing safety gate at the top of the stairs, plus chain or netting on the open deck edges.</li>
-        <li>Floor anchors, 30 (only if ReadySpaces allows drilling).</li>
+        <li>Row spacers, 18 (right bay 4 gaps x 2 frame lines x 2, left bay 1 gap x 2). <s>24</s></li>
+        <li>Beam safety clips, 32 (2 per beam end). <s>52</s></li>
+        <li>3/4 in plywood, ~8 sheets 4x8. <s>11</s></li>
+        <li>Stairs, 8 ft rise, about 36 in wide, a 9.5 ft run.</li>
+        <li>Self-closing gate at the stair top; safety rail or netting on the open deck edges.</li>
+        <li>Floor anchors, 24 (2 per upright, only if ReadySpaces allows drilling). <s>30</s></li>
       </ul>
     </section>
 
     <section class="warn">
-      <h2>Check before buying</h2>
+      <h2>Measure today, then check</h2>
       <ul>
-        <li>Wire decking is rated for boxes, not people. The plywood overlay is the minimum; a people-rated rack deck normally gets an engineer's sign-off.</li>
-        <li>Massachusetts usually treats a storage platform as a structure that needs a building permit, and a solid deck can block the ceiling sprinklers so the area underneath loses coverage. Ask Brett what ReadySpaces allows (alterations, anchoring, deck over 8 ft) before money changes hands.</li>
-        <li>Clear height: the 16 ft uprights only fit if E2 has 16 ft plus about 18 in under the sprinkler heads. The unit walls appear to stop below the roof; measure on Dec 1.</li>
-        <li>Dimensions are scaled from the floor plan, not measured. Tape the width first: the layout needs ~16.75 ft plus the stair.</li>
-        <li>The machines in the model are placeholder sizes until we confirm the Tajima model.</li>
+        <li><b>Tape these:</b> unit width at the back; how far ReadySpaces' racking sticks out from the left and back walls (I used 2 ft); the entrance opening and where it starts from the front corner; where the black door starts and ends along the right wall; the height of the lowest roof joist or sprinkler.</li>
+        <li>Do not bolt to, hang from or load ReadySpaces' wall racking. It holds the partitions. Ask Brett before anything touches it.</li>
+        <li>Ask Brett whether drilling the floor for anchors is allowed, and whether a deck at 8 ft is allowed at all (alterations, sprinklers, permit).</li>
+        <li>Wire decking is rated for boxes, not people. Plywood over it is the minimum; a deck people walk on normally needs an engineer's sign-off and a building permit in Massachusetts.</li>
+        <li>Machines are placeholder sizes until the Tajima model is confirmed.</li>
       </ul>
     </section>
   </div>
@@ -129,8 +145,14 @@ pre{white-space:pre-wrap;font:13px/1.5 var(--mono);background:var(--bg);border:1
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
-(function(){
-const W=19.8, D=31.4, POST=0.25, BAY=8, DEP=3.5, GAP=0.5, ROWS=5, DECK=8, BACKCLR=0.15;
+{
+// Units are feet. Model coords: x runs across (0 = left wall, W = right wall),
+// z runs from the front wall (0) to the back wall (D). Three.js z is negative depth.
+const W=19.8, D=31.4, POST=0.25, BAY=8, DEP=3.5, GAP=0.5, DECK=8, WALLH=16;
+const RS=2.0;            // how far ReadySpaces' wall racking sticks out (estimated, measure it)
+const DOOR=[13.6,19.4];  // entrance opening along the left wall, z range (estimated)
+const BLACK=[2.5,5.5];   // black door along the right wall, z range (estimated)
+
 const canvas=document.getElementById('c');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
 renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
@@ -142,108 +164,137 @@ scene.add(new THREE.HemisphereLight(0xffffff,0x334466,0.75));
 const sun=new THREE.DirectionalLight(0xffffff,0.7); sun.position.set(30,45,-10); sun.castShadow=true;
 sun.shadow.mapSize.set(2048,2048); Object.assign(sun.shadow.camera,{left:-30,right:30,top:30,bottom:-30}); scene.add(sun);
 
-// model coords: x = across (0 = left wall), z = depth from front wall (into the unit). Three: z_three = -z
 const M=c=>new THREE.MeshStandardMaterial({color:c,roughness:.7,metalness:.1});
+// box(): one solid block, positioned by its centre in model coords.
 function box(w,h,d,x,y,z,mat,parent){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,-z);m.castShadow=true;m.receiveShadow=true;(parent||scene).add(m);return m;}
-function label(text,x,y,z,size){const cv=document.createElement('canvas');cv.width=512;cv.height=96;const g=cv.getContext('2d');
- g.fillStyle='rgba(20,33,58,.85)';g.fillRect(0,0,512,96);g.fillStyle='#FFC03D';g.font='600 40px Inter, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(text,256,50);
- const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false}));s.scale.set((size||4)*1,(size||4)*96/512,1);s.position.set(x,y,-z);s.renderOrder=10;scene.add(s);return s;}
+// label(): a floating text tag that always faces the camera.
+function label(text,x,y,z,size){const cv=document.createElement('canvas');cv.width=640;cv.height=96;const g=cv.getContext('2d');
+ g.fillStyle='rgba(20,33,58,.85)';g.fillRect(0,0,640,96);g.fillStyle='#FFC03D';g.font='600 40px Inter, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(text,320,50);
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false}));s.scale.set(size,size*96/640,1);s.position.set(x,y,-z);s.renderOrder=10;scene.add(s);return s;}
 
-// floor polygon (unit outline)
+// Floor: the unit outline with the cut front-left corner.
 const pts=[[7.2,0],[7.2,6.6],[0,13.4],[0,D],[W,D],[W,0]];
 const shape=new THREE.Shape(); pts.forEach((p,i)=>i?shape.lineTo(p[0],p[1]):shape.moveTo(p[0],p[1]));
 const floor=new THREE.Mesh(new THREE.ShapeGeometry(shape),new THREE.MeshStandardMaterial({color:0xb8bcc4,roughness:.95}));
-floor.rotation.x=Math.PI/2; floor.scale.y=1; floor.receiveShadow=true;
-// ShapeGeometry is in XY; rotate so Y(model z) maps to -Z three
-floor.rotation.x=-Math.PI/2; floor.scale.set(1,1,1);
-// after -90deg about X, shape y -> -z three, which is what we want
-scene.add(floor);
+floor.rotation.x=-Math.PI/2; floor.receiveShadow=true; scene.add(floor);
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.MeshStandardMaterial({color:0x2a3550,roughness:1}));
 ground.rotation.x=-Math.PI/2; ground.position.set(W/2,-0.02,-D/2); ground.receiveShadow=true; scene.add(ground);
 
-// walls
+// Walls: solid ones are pale, corrugated partitions are grey and see-through.
 const walls=new THREE.Group(); scene.add(walls);
-const wallMat=new THREE.MeshStandardMaterial({color:0xdfe3ea,transparent:true,opacity:.28,side:THREE.DoubleSide,depthWrite:false});
-const meshMat=new THREE.MeshStandardMaterial({color:0x9aa3b5,transparent:true,opacity:.18,side:THREE.DoubleSide,wireframe:false,depthWrite:false});
-function wall(a,b,h,mat){const dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz);const m=new THREE.Mesh(new THREE.PlaneGeometry(L,h),mat);
- m.position.set((a[0]+b[0])/2,h/2,-(a[1]+b[1])/2);m.rotation.y=Math.atan2(dz,dx);walls.add(m);
- const e=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(L,h)),new THREE.LineBasicMaterial({color:0xc9d2e3,transparent:true,opacity:.5}));e.position.copy(m.position);e.rotation.copy(m.rotation);walls.add(e);}
-wall([7.2,6.6],[0,13.4],10,meshMat); wall([0,13.4],[0,D],10,meshMat); wall([0,D],[W,D],10,meshMat);
-wall([W,D],[W,0],10,wallMat); wall([7.2,0],[7.2,6.6],10,meshMat);
-// front exterior wall: only the short stretch E2 owns
-wall([7.2,0],[W,0],3.2,wallMat);
+const solidMat=new THREE.MeshStandardMaterial({color:0xdfe3ea,transparent:true,opacity:.3,side:THREE.DoubleSide,depthWrite:false});
+const sheetMat=new THREE.MeshStandardMaterial({color:0xaab3c2,metalness:.5,transparent:true,opacity:.22,side:THREE.DoubleSide,depthWrite:false});
+function wall(a,b,h,mat,y0){const dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz);const g=new THREE.PlaneGeometry(L,h);
+ const m=new THREE.Mesh(g,mat);m.position.set((a[0]+b[0])/2,(y0||0)+h/2,-(a[1]+b[1])/2);m.rotation.y=Math.atan2(dz,dx);walls.add(m);
+ const e=new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:0xc9d2e3,transparent:true,opacity:.5}));e.position.copy(m.position);e.rotation.copy(m.rotation);walls.add(e);}
+wall([7.2,0],[W,0],WALLH,solidMat);                 // front: block wall
+wall([W,0],[W,D],WALLH,solidMat);                   // right: painted wall with the black door
+wall([7.2,0],[7.2,6.6],WALLH,sheetMat);             // angled corner partitions
+wall([7.2,6.6],[0,13.4],WALLH,sheetMat);
+wall([0,13.4],[0,DOOR[0]],WALLH,sheetMat);          // left partition, split around the entrance
+wall([0,DOOR[0]],[0,DOOR[1]],WALLH-8,sheetMat,8);
+wall([0,DOOR[1]],[0,D],WALLH,sheetMat);
+wall([0,D],[W,D],WALLH,sheetMat);                   // back partition
 
-// racking
+// Doors: entrance leaves shown swung open, black door on the right wall.
+const doorMat=M(0x4a5262);
+box(2.8,7,0.12,1.45,3.5,DOOR[0]+0.1,doorMat,walls);
+box(2.8,7,0.12,1.45,3.5,DOOR[1]-0.1,doorMat,walls);
+box(0.12,7,BLACK[1]-BLACK[0],W-0.08,3.5,(BLACK[0]+BLACK[1])/2,M(0x111418),walls);
+// Keep-clear zone in front of the black door, drawn on the floor.
+const clear=new THREE.Mesh(new THREE.PlaneGeometry(5,BLACK[1]-BLACK[0]+2),new THREE.MeshBasicMaterial({color:0xFFC03D,transparent:true,opacity:.25}));
+clear.rotation.x=-Math.PI/2; clear.position.set(W-2.5,0.02,-(BLACK[0]+BLACK[1])/2); scene.add(clear);
+
+// ReadySpaces' wall racking: teal frames RS deep, orange beams on the room side.
+const teal=M(0x2f8f7f), orange=M(0xc8743a);
+function rsFrameX(x,z){ // frame against the left or front-left wall, depth runs along x
+  box(0.22,WALLH,0.22,x+0.11,WALLH/2,z,teal); box(0.22,WALLH,0.22,x+RS-0.11,WALLH/2,z,teal);
+  [0.6,8,15].forEach(y=>box(RS,0.1,0.1,x+RS/2,y,z,teal));}
+function rsFrameZ(x,z){ // frame against the back wall, depth runs along z
+  box(0.22,WALLH,0.22,x,WALLH/2,z-0.11,teal); box(0.22,WALLH,0.22,x,WALLH/2,z-RS+0.11,teal);
+  [0.6,8,15].forEach(y=>box(0.1,0.1,RS,x,y,z-RS/2,teal));}
+const leftZ=[13.5,DOOR[1]+0.1,25.3,D-0.2];
+leftZ.forEach(z=>rsFrameX(0,z));
+for(let i=0;i<leftZ.length-1;i++){const za=leftZ[i],zb=leftZ[i+1];
+  (i===0?[8,15]:[0.6,8,15]).forEach(y=>box(0.15,0.4,zb-za,RS,y,(za+zb)/2,orange));} // no low beam across the doorway
+[0.3,W/2,W-0.3].forEach(x=>rsFrameZ(x,D));
+[[0.3,W/2],[W/2,W-0.3]].forEach(([a,b])=>[0.6,8,15].forEach(y=>box(b-a,0.4,0.15,(a+b)/2,y,D-RS,orange)));
+[0.3,6.4].forEach(z=>rsFrameX(7.2,z));
+[0.6,8,15].forEach(y=>box(0.15,0.4,6.1,7.2+RS,y,3.35,orange));
+
+// Our racking: three frame lines across, rows from the back toward the front.
 const blue=M(0x1D5BBF), gold=M(0xFFC03D), wire=new THREE.MeshStandardMaterial({color:0x9aa3b5,roughness:.5,metalness:.6,wireframe:true});
-const x0=W-(3*POST+2*BAY);
+const x0=W-(3*POST+2*BAY);                       // left frame line
 const lines=[0,1,2].map(i=>x0+i*(POST+BAY));
-const rows=[...Array(ROWS)].map((_,k)=>{const back=D-BACKCLR-k*(DEP+GAP);return {back,front:back-DEP};});
-const H=[16,16,16,16,16,16,16,16,16,16,16,16,15,15,15];
-let hi=0;
-rows.forEach(r=>lines.forEach(lx=>{
-  const h=H[hi++]; const cx=lx+POST/2;
+const zB0=D-RS-0.2;                              // back of the first row, in front of their racking
+const row=k=>({back:zB0-k*(DEP+GAP),front:zB0-k*(DEP+GAP)-DEP});
+const RIGHT=[0,1,2,3,4], LEFT=[0,1];             // rows used by each bay
+// frame(): one upright frame, two posts with cross braces, 16 ft tall.
+function frame(lx,r){const h=16,cx=lx+POST/2;
   box(POST,h,POST,cx,h/2,r.front+POST/2,blue); box(POST,h,POST,cx,h/2,r.back-POST/2,blue);
-  for(let y=0.5;y<h;y+=4){ box(0.12,0.12,DEP,cx,y,(r.front+r.back)/2,blue); }
-  for(let y=0.5;y+4<=h;y+=4){ // diagonal brace
-    const len=Math.hypot(4,DEP-POST); const m=box(0.1,len,0.1,cx,y+2,(r.front+r.back)/2,blue); m.rotation.x=Math.atan2(DEP-POST,4)*((y/4)%2<1?1:-1);}
-}));
-// deck beams + wire decks
+  for(let y=0.5;y<h;y+=4) box(0.12,0.12,DEP,cx,y,(r.front+r.back)/2,blue);
+  for(let y=0.5;y+4<=h;y+=4){const len=Math.hypot(4,DEP-POST);const m=box(0.1,len,0.1,cx,y+2,(r.front+r.back)/2,blue);m.rotation.x=Math.atan2(DEP-POST,4)*((y/4)%2<1?1:-1);}}
+RIGHT.forEach(k=>{frame(lines[1],row(k));frame(lines[2],row(k));});
+LEFT.forEach(k=>frame(lines[0],row(k)));
+// bayRow(): two deck beams and two wire decks for one bay in one row.
+function bayRow(b,r){const xa=lines[b]+POST,xb=lines[b+1],cx=(xa+xb)/2,L=xb-xa;
+  box(L,0.35,0.15,cx,DECK-0.175,r.front+0.08,gold); box(L,0.35,0.15,cx,DECK-0.175,r.back-0.08,gold);
+  [0,1].forEach(j=>{const w=L/2-0.05;const m=box(w,0.05,DEP,xa+w/2+0.025+j*(L/2),DECK+0.02,(r.front+r.back)/2,wire);m.castShadow=false;});}
+RIGHT.forEach(k=>bayRow(1,row(k)));
+LEFT.forEach(k=>bayRow(0,row(k)));
+// Plywood over each bay.
 const ply=new THREE.Group(); scene.add(ply);
 const plyMat=new THREE.MeshStandardMaterial({color:0xc9a46a,roughness:.9});
-rows.forEach(r=>[0,1].forEach(b=>{
-  const xa=lines[b]+POST, xb=lines[b+1], cx=(xa+xb)/2, L=xb-xa;
-  box(L,0.35,0.15,cx,DECK-0.175,r.front+0.08,gold); box(L,0.35,0.15,cx,DECK-0.175,r.back-0.08,gold);
-  [0,1].forEach(j=>{const w=L/2-0.05; const m=box(w,0.05,DEP,xa+w/2+0.025+j*(L/2),DECK+0.02,(r.front+r.back)/2,wire); m.castShadow=false;});
-}));
-// plywood overlay across whole deck
-const zF=rows[ROWS-1].front, zB=rows[0].back;
-box(lines[2]+POST-lines[0],0.06,zB-zF,(lines[0]+lines[2]+POST)/2,DECK+0.08,(zF+zB)/2,plyMat,ply);
-// guardrail beams: front-left bay + back two bays at 9.75 and 11.5
-[9.75,11.5].forEach(y=>{
-  const L=BAY; box(L,0.3,0.15,lines[0]+POST+L/2,y,zF+0.08,gold);
-  [0,1].forEach(b=>box(L,0.3,0.15,lines[b]+POST+L/2,y,zB-0.08,gold));
-});
-// gate at stair top
-box(0.1,3.5,0.1,W-3.2,DECK+1.75,zF,M(0x3fa37a));
+const rF=row(4).front, lF=row(1).front;
+box(lines[2]+POST-lines[1],0.06,zB0-rF,(lines[1]+lines[2]+POST)/2,DECK+0.08,(rF+zB0)/2,plyMat,ply);
+box(lines[1]-lines[0],0.06,zB0-lF,(lines[0]+lines[1])/2,DECK+0.08,(lF+zB0)/2,plyMat,ply);
+// Guardrail beams on the right bay's front edge.
+[9.75,11.5].forEach(y=>box(BAY,0.3,0.15,lines[1]+POST+BAY/2,y,rF+0.08,gold));
+// Bought rail on the left bay's front edge, left of the stair landing, and the gate.
+const railMat=M(0x7f8aa3);
+box(lines[0]+BAY*0.6-lines[0],0.12,0.12,lines[0]+POST+BAY*0.3,DECK+3.5,lF,railMat);
+box(0.1,3.5,0.1,8.05,DECK+1.75,lF,M(0x3fa37a));
+// Netting along the right bay's open left side, in front of the left bay.
+const net=new THREE.Mesh(new THREE.PlaneGeometry(lF-rF,3.5),new THREE.MeshBasicMaterial({color:0xc9d2e3,transparent:true,opacity:.18,side:THREE.DoubleSide}));
+net.rotation.y=Math.PI/2; net.position.set(lines[1],DECK+1.75,-(rF+lF)/2); scene.add(net);
 
-// stairs along right wall, low end at the front
+// Stairs: middle of the unit, low end toward the front, top lands on the left bay.
 const stairs=new THREE.Group(); scene.add(stairs);
-const treads=12, run=9.5/treads, rise=DECK/treads, sx=W-0.2-1.5;
-for(let i=0;i<treads;i++){ box(3,0.12,run+0.05,sx,(i+1)*rise,zF-9.5+i*run+run/2,M(0x8a93a6),stairs); }
-[sx-1.5,sx+1.5].forEach(x=>{const len=Math.hypot(9.5,DECK);const m=box(0.15,len,0.5,x,DECK/2+0.3,zF-4.75,M(0x6b7489),stairs);m.rotation.x=-Math.atan2(9.5,DECK);});
+const RUN=9.5,treads=12,run=RUN/treads,rise=DECK/treads,sx=9.6,sz0=lF-RUN;
+for(let i=0;i<treads;i++) box(3,0.12,run+0.05,sx,(i+1)*rise,sz0+i*run+run/2,M(0x8a93a6),stairs);
+[sx-1.5,sx+1.5].forEach(x=>{const len=Math.hypot(RUN,DECK);const m=box(0.15,len,0.5,x,DECK/2+0.3,sz0+RUN/2,M(0x6b7489),stairs);m.rotation.x=-Math.atan2(RUN,DECK);});
 
-// machines (placeholders)
+// Machines and tables (placeholder sizes).
 const green=M(0x3fa37a), dark=M(0x2c6e55);
-// Tajima, right tunnel, lengthwise
 const tx=(lines[1]+POST+lines[2])/2;
-box(3,5.5,6.5,tx,2.75,22,green); box(3.2,0.4,6.7,tx,5.7,22,dark);
-// sewing tables, left tunnel
-const lx=(lines[0]+POST+lines[1])/2;
-[15,19.5,24].forEach(z=>{box(2,2.5,4,lx-1.8,1.25,z,green); box(0.6,1,1.2,lx-1.8,3,z,dark);});
-// packing table in front zone
-box(6,3,3,12.5,1.5,6.5,M(0x5f6b84));
+box(3,5.5,6.5,tx,2.75,21,green); box(3.2,0.4,6.7,tx,5.7,21,dark);          // Tajima, right tunnel
+[[lines[0]+2.3,26.5],[lines[0]+6,26.5]].forEach(([x,z])=>{box(2,2.5,4,x,1.25,z,green);box(0.6,1,1.2,x,3,z,dark);}); // sewing, under left bay
+box(6,3,3,12.5,1.5,5.5,M(0x5f6b84));                                         // packing table, front zone
 
-// boxes on deck
+// Boxes on the deck.
 const boxes=new THREE.Group(); scene.add(boxes);
 const carton=new THREE.MeshStandardMaterial({color:0xb98a4e,roughness:.85});
-for(let x=lines[0]+0.6;x<lines[2]-1.5;x+=2.1){ for(let z=zF+4.5;z<zB-0.6;z+=1.7){ for(let s=0;s<2;s++){ box(2,1.5,1.6,x+1,DECK+0.86+s*1.52,z,carton,boxes);} } }
+function fill(xa,xb,za,zb){for(let x=xa;x+2<=xb;x+=2.1)for(let z=za;z+1.6<=zb;z+=1.7)for(let s=0;s<2;s++)box(2,1.5,1.6,x+1,DECK+0.86+s*1.52,z+0.8,carton,boxes);}
+fill(lines[1]+0.5,lines[2]-0.2,rF+3.2,zB0-0.3);
+fill(lines[0]+0.5,7.6,lF+0.4,zB0-0.3);
 
-// labels
-label('E2  550 sq ft',W/2,13,D/2,6);
-label('Deck at 8 ft',lines[1],DECK+5.2,zF+1,4.5);
-label('Tajima (placeholder)',tx,7.0,17,4.5);
-label('Sewing (placeholder)',lx,4.6,13.5,4.5);
-label('Stairs up',sx,5.5,zF-6,3.2);
-label('Front work zone',11.5,4.2,4,4.5);
-label('Drive-In Door 1 side',3.5,1.2,-2.2,4.5);
+// Labels.
+label('E2  ~550 sq ft',W/2,17.5,D/2,6);
+label('Deck at 8 ft, ~223 sq ft',lines[1]+3,DECK+5.6,rF+2,5.5);
+label('Entrance (double doors)',2.2,9.6,16.5,5.2);
+label('Black door: keep clear',W-2.6,8.2,4,5.2);
+label('ReadySpaces wall racking',1.2,16.8,26,5.4);
+label('Stairs up',sx,5.2,sz0+3,3.4);
+label('Tajima (placeholder)',tx,7.1,16,4.6);
+label('Sewing (placeholder)',lines[0]+4,4.4,24,4.6);
+label('Front work zone',12.5,4.4,3,4.6);
 
-// views
-const target=new THREE.Vector3(W/2,4,-D/2);
+// Camera views.
 const views={
  'v-iso':[[W+22,26,8],[W/2,4,-D/2]],
- 'v-front':[[10,6,10],[11,5,-22]],
+ 'v-front':[[1.6,5.5,-16.5],[14,4,-24]],
  'v-top':[[W/2,62,-D/2+0.01],[W/2,0,-D/2]],
- 'v-under':[[lx,5,-zF+3],[lx+2,4,-D+1]]
+ 'v-under':[[tx,4.2,-(rF-5)],[tx,3.6,-(D-3)]]
 };
 function setView(id){const [p,t]=views[id];cam.position.set(...p);controls.target.set(...t);controls.update();
  Object.keys(views).forEach(k=>document.getElementById(k).setAttribute('aria-pressed',k===id));}
@@ -253,9 +304,8 @@ toggle('t-ply',ply); toggle('t-box',boxes); toggle('t-wall',walls);
 setView('v-iso');
 
 function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
-window.addEventListener('resize',resize); resize();
-const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ro=new ResizeObserver(resize); ro.observe(canvas); resize();
 (function loop(){controls.update();renderer.render(scene,cam);requestAnimationFrame(loop);})();
-
-})();
+}
 </script>
+</body></html>
