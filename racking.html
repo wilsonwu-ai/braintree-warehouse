@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>E2 Racking Deck v2</title>
+<title>E2 Racking Deck: the plan</title>
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
@@ -48,19 +48,60 @@ ul{margin:0;padding-left:18px} li{margin:3px 0}
 .new{background:var(--newbg);border-color:transparent}
 .small{font-size:13px;color:var(--muted)}
 s{color:var(--muted)}
+
+/* v3 (Dec 13): still pictures rendered in Blender sit in the stage; the live model is one tab. */
+.tabs{background:#1a2438}
+.shot{margin:0;background:#0f1726}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#0f1726}
+.shot figcaption{padding:8px 12px;color:#c9d2e3;font-size:13px;background:#1a2438}
+.hint{margin:0;padding:6px 12px;color:#c9d2e3;font-size:12px;background:#1a2438}
+.check{list-style:none;padding:0;margin:0}
+.check li{display:grid;grid-template-columns:20px 1fr;gap:6px;margin:5px 0}
+.check .ok{color:#2e8b57;font-weight:700}
+.check .wait{color:var(--warn);font-size:11px;line-height:22px}
+.wide{margin:0 0 10px}
+.wide img{display:block;width:100%;height:auto;aspect-ratio:16/10;border-radius:6px;background:#0f1726}
+.wide figcaption{margin-top:4px}
+.cost{margin-top:10px}
+.cost td.n{white-space:normal;text-align:right}
+/* Let wide tables give way on phones instead of pushing the column past the screen edge. */
+table{table-layout:auto;max-width:100%}
+@media (max-width:520px){th.n,td.n{white-space:normal}}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.steps li{margin:0}
+.steps figure{margin:0}
+.steps img{display:block;width:100%;height:auto;aspect-ratio:16/10;border-radius:6px;background:#0f1726}
+.steps figcaption{font-size:13px;margin-top:4px;line-height:1.4}
+.steps figcaption b{display:inline-grid;place-items:center;width:20px;height:20px;margin-right:4px;border-radius:50%;background:var(--gold);color:#212D45;font:700 12px var(--mono)}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
 </style></head><body>
 
 <div class="wrap">
   <div class="stage">
-    <canvas id="c" aria-label="3D model of unit E2 with the revised racking deck"></canvas>
-    <div class="bar" role="toolbar" aria-label="View controls">
-      <button id="v-iso" aria-pressed="true">3/4 view</button>
-      <button id="v-front">From the entrance</button>
-      <button id="v-top">Plan view</button>
-      <button id="v-under">Under the deck</button>
-      <button id="t-ply" aria-pressed="true">Plywood walk surface</button>
-      <button id="t-box" aria-pressed="true">Boxes on deck</button>
-      <button id="t-wall" aria-pressed="true">Walls</button>
+    <div class="bar tabs" role="toolbar" aria-label="Pictures of the plan">
+      <button data-shot="hero" aria-pressed="true">Overview</button>
+      <button data-shot="entrance" aria-pressed="false">From the doors</button>
+      <button data-shot="under" aria-pressed="false">Under the deck</button>
+      <button data-shot="deck" aria-pressed="false">Top of the stairs</button>
+      <button data-shot="plan" aria-pressed="false">Plan with sizes</button>
+      <button data-shot="live" aria-pressed="false">Spin it in 3D</button>
+    </div>
+    <figure class="shot" id="shot">
+      <a id="shot-a" href="img/e2/hero.jpg" target="_blank" rel="noopener"><img id="shot-img" src="img/e2/hero.jpg" width="1600" height="1000" alt="Rendered overview of unit E2 from above the front right corner, with the L-shaped deck of blue uprights and gold beams along the right wall and across the back"></a>
+      <figcaption id="shot-cap">Overview with the front and right walls cut away. Blue and gold is the racking we bought; teal and orange is ReadySpaces' wall racking. Tap the picture to see it full size.</figcaption>
+    </figure>
+    <div id="live" hidden>
+      <canvas id="c" aria-label="3D model of unit E2 with the racking deck"></canvas>
+      <div class="bar" role="toolbar" aria-label="3D view controls">
+        <button id="v-iso" aria-pressed="true">3/4 view</button>
+        <button id="v-front">From the entrance</button>
+        <button id="v-top">Plan view</button>
+        <button id="v-under">Under the deck</button>
+        <button id="t-ply" aria-pressed="true">Plywood walk surface</button>
+        <button id="t-box" aria-pressed="true">Boxes on deck</button>
+        <button id="t-wall" aria-pressed="true">Walls</button>
+      </div>
+      <p class="hint">Drag to turn, pinch or scroll to zoom.</p>
     </div>
     <div class="legend">
       <span><i style="background:#1D5BBF"></i>New uprights (12)</span>
@@ -75,32 +116,71 @@ s{color:var(--muted)}
   <div class="sheet">
     <p class="small"><a href="./" style="color:var(--blue)">&larr; Back to the Braintree page</a></p>
     <header>
-      <h1>Unit E2 racking deck, revised after move-in</h1>
-      <p class="lede">ReadySpaces Braintree, about 550 sq ft. Redrawn from the Dec 7 move-in photos: a storage deck at 8 ft, now an L shape so the entrance and the back door stay clear.</p>
+      <h1>Unit E2 racking deck: bought, and how it goes together</h1>
+      <p class="lede">ReadySpaces Braintree, about 550 sq ft. We agreed to buy used pallet racking for $1,950 and will build an L-shaped storage deck at 8 ft. The pictures are drawn to the plan's sizes, which stay estimates until the room is taped.</p>
     </header>
 
     <section class="new">
-      <h2>What the photos changed</h2>
-      <ul>
-        <li><b>The partition walls hang on ReadySpaces' own racking.</b> Green uprights and orange beams line the left wall, the back wall and the angled corner. They hold the walls up, so we do not load or move them. They take about 2 ft of floor along those walls, so the deck now starts 2 ft further forward.</li>
-        <li><b>The entrance is on the left wall</b>, just past the angled corner, with double doors that swing in. The first plan put the deck's left edge 3 ft from that wall, right where the doors open. The left bay now stops behind the doorway.</li>
-        <li><b>There is a black door on the right wall near the front.</b> The first plan ran the stairs along that wall, across it. The stairs moved to the middle of the unit.</li>
-        <li><b>Only the right and front walls are solid</b> (painted wall and block). Those are the only walls the deck can sit against without touching ReadySpaces' racking.</li>
+      <h2>Where it stands, Dec 13</h2>
+      <ul class="check">
+        <li><span class="ok" aria-hidden="true">&#10003;</span><div><b>Price agreed: $1,950</b> for the whole list, about 26% under the $2,650 asking price.</div></li>
+        <li><span class="ok" aria-hidden="true">&#10003;</span><div><b>Dec 13:</b> told the seller we will take it, with pickup on <b>Tuesday, Dec 15, around 1 PM</b>.</div></li>
+        <li><span class="wait" aria-hidden="true">&#9679;</span><div><b>Waiting on</b> the seller's OK for that day and the pickup address.</div></li>
+        <li><span class="wait" aria-hidden="true">&#9679;</span><div><b>Before Tuesday:</b> book a 20 ft truck and line up one helper.</div></li>
+        <li><span class="wait" aria-hidden="true">&#9679;</span><div><b>Before building:</b> ask Brett about drilling the floor and about a deck at 8 ft, and tape the room.</div></li>
+        <li><span class="wait" aria-hidden="true">&#9679;</span><div><b>Found in the 3D pictures:</b> the stairs reach only the back-left part of the deck. Decide how to get onto the long right part before building (see the checks below).</div></li>
       </ul>
     </section>
 
     <section>
-      <h2>Revised parts list</h2>
-      <table>
-        <thead><tr><th>Item</th><th class="n">Was</th><th class="n">Now</th><th class="n">Each</th><th class="n">Total</th></tr></thead>
+      <h2>Pickup day</h2>
+      <figure class="wide">
+        <a href="img/e2/truck.jpg" target="_blank" rel="noopener"><img src="img/e2/truck.jpg" width="1600" height="1000" loading="lazy" alt="Cutaway of a 20 ft box truck with the 12 uprights lying flat on the floor, the beams on top and the wire decks stacked"></a>
+        <figcaption class="small">The whole load in a 20 ft rental truck, drawn to U-Haul's published sizes.</figcaption>
+      </figure>
+      <ul>
+        <li><b>Why 20 ft:</b> the uprights are 16 ft long. The 20 ft truck's floor is 16 ft 10 in; the 15 ft truck's floor is 12 ft 5 in, too short.</li>
+        <li><b>Two people:</b> Wilson and one helper load at the seller's and unload at E2. Plan on about 3 hours for both stops.</li>
+        <li><b>Load order:</b> uprights flat on the floor first, pushed to the front of the box, then the beams, then the wire decks. Strap each layer.</li>
+        <li><b>Bring:</b> ratchet straps, work gloves and moving blankets.</li>
+      </ul>
+      <table class="cost">
         <tbody>
-          <tr><td>Regular uprights 42" deep, 16 ft (the 15 ft pieces are no longer needed)</td><td class="n">15</td><td class="n">12</td><td class="n">$120</td><td class="n">$1,440</td></tr>
-          <tr><td>Regular beams, 8 ft (14 deck + 2 guardrail)</td><td class="n">26</td><td class="n">16</td><td class="n">$45</td><td class="n">$720</td></tr>
-          <tr><td>Wire decking 43x46 (2 per bay)</td><td class="n">20</td><td class="n">14</td><td class="n">$35</td><td class="n">$490</td></tr>
-          <tr class="tot"><td>At the seller's asking prices</td><td class="n">$3,670</td><td></td><td></td><td class="n">$2,650</td></tr>
+          <tr><td>Racking, agreed price</td><td class="n">$1,950</td></tr>
+          <tr><td>20 ft truck for the day, with miles (estimate)</td><td class="n">about $56</td></tr>
+          <tr><td>One helper, about 3 hours</td><td class="n">$100 to $190</td></tr>
+          <tr class="tot"><td>Pickup total</td><td class="n">$2,106 to $2,196</td></tr>
         </tbody>
       </table>
-      <p class="small">The seller's $3,000 counter was for the old list. The same 18% discount on the new list would be about $2,173.</p>
+      <p class="small">Truck: U-Haul's in-town rate for the 20 ft truck is $39.95 a day, plus about $1.59 a mile for mileage and fuel. Helper: about $100 to $190, depending on who helps.</p>
+    </section>
+
+    <section>
+      <h2>How it goes together</h2>
+      <ol class="steps">
+        <li><figure><a href="img/e2/step1.jpg" target="_blank" rel="noopener"><img src="img/e2/step1-sm.jpg" width="800" height="500" loading="lazy" alt="Step 1 of 6: the empty room with ReadySpaces' wall racking"></a><figcaption><b>1</b> The room today. ReadySpaces' teal and orange racking holds up the partition walls; nothing of ours touches it.</figcaption></figure></li>
+        <li><figure><a href="img/e2/step2.jpg" target="_blank" rel="noopener"><img src="img/e2/step2-sm.jpg" width="800" height="500" loading="lazy" alt="Step 2 of 6: the 12 blue uprights standing in three lines"></a><figcaption><b>2</b> Stand the 12 uprights in three lines, joined back to back with row spacers. Anchor each one to the floor if Brett allows drilling.</figcaption></figure></li>
+        <li><figure><a href="img/e2/step3.jpg" target="_blank" rel="noopener"><img src="img/e2/step3-sm.jpg" width="800" height="500" loading="lazy" alt="Step 3 of 6: 14 gold beams at 8 ft with the wire decks in place"></a><figcaption><b>3</b> Hang 14 beams at 8 ft, with a safety clip at every beam end, and drop in the 14 wire decks.</figcaption></figure></li>
+        <li><figure><a href="img/e2/step4.jpg" target="_blank" rel="noopener"><img src="img/e2/step4-sm.jpg" width="800" height="500" loading="lazy" alt="Step 4 of 6: plywood on top of the deck, with guardrail beams and netting"></a><figcaption><b>4</b> Lay 3/4 in plywood over the decks to walk on. The last 2 beams go on the deck's front edge as a guardrail, with a rail and netting on the other open sides.</figcaption></figure></li>
+        <li><figure><a href="img/e2/step5.jpg" target="_blank" rel="noopener"><img src="img/e2/step5-sm.jpg" width="800" height="500" loading="lazy" alt="Step 5 of 6: stairs in the middle of the room up to the deck"></a><figcaption><b>5</b> Put in the stairs in the middle of the room, landing on the back left of the deck, with a self-closing gate at the top.</figcaption></figure></li>
+        <li><figure><a href="img/e2/step6.jpg" target="_blank" rel="noopener"><img src="img/e2/step6-sm.jpg" width="800" height="500" loading="lazy" alt="Step 6 of 6: the finished room with machines underneath and boxes on the deck"></a><figcaption><b>6</b> Move in: the Tajima in the lane under the deck, sewing under the left part, the packing table at the front and boxes up top.</figcaption></figure></li>
+      </ol>
+      <p class="small">Steps 2 to 5 need 2 or 3 people and a tall ladder or a lift: the uprights are 16 ft tall.</p>
+    </section>
+
+    <section>
+      <h2>Parts list</h2>
+      <table>
+        <thead><tr><th>Item</th><th class="n">Qty</th><th class="n">Each</th><th class="n">Total</th></tr></thead>
+        <tbody>
+          <tr><td>Regular uprights, 16 ft tall, 42 in deep</td><td class="n">12</td><td class="n">$120</td><td class="n">$1,440</td></tr>
+          <tr><td>Regular beams, 8 ft (14 for the deck, 2 for the guardrail)</td><td class="n">16</td><td class="n">$45</td><td class="n">$720</td></tr>
+          <tr><td>Wire decking, 43 x 46 in (2 per bay)</td><td class="n">14</td><td class="n">$35</td><td class="n">$490</td></tr>
+          <tr><td>At the asking prices</td><td></td><td></td><td class="n">$2,650</td></tr>
+          <tr class="tot"><td>Agreed for the lot</td><td></td><td></td><td class="n">$1,950</td></tr>
+        </tbody>
+      </table>
+      <p class="small">The first plan needed 15 uprights, 26 beams and 20 decks ($3,670 at asking). The move-in photos showed the deck had to be an L, which cut the list.</p>
     </section>
 
     <section>
@@ -109,8 +189,8 @@ s{color:var(--muted)}
         <dt>Unit</dt><dd>~19.8 ft wide x 31.4 ft deep, front-left corner cut (scaled off the floor plan)</dd>
         <dt>Right bay</dt><dd>8.25 ft wide x 19.5 ft long, against the right wall, 5 rows</dd>
         <dt>Left bay</dt><dd>8.25 ft wide x 7.5 ft, at the back only, 2 rows</dd>
-        <dt>Deck</dt><dd>~223 sq ft at 8 ft (was ~327)</dd>
-        <dt>Under the deck</dt><dd>Tajima tunnel 7.75 ft wide x 19.5 ft, ~7.6 ft headroom; sewing under the left bay</dd>
+        <dt>Deck</dt><dd>~223 sq ft at 8 ft</dd>
+        <dt>Under the deck</dt><dd>Tajima lane 7.75 ft wide x 19.5 ft, ~7.6 ft headroom; sewing under the left bay</dd>
         <dt>Stairs</dt><dd>middle of the unit, rising toward the back, landing on the left bay</dd>
         <dt>Kept clear</dt><dd>entrance and door swing; the black door and a 5 ft zone in front of it</dd>
       </dl>
@@ -120,19 +200,20 @@ s{color:var(--muted)}
     <section>
       <h2>Buy separately</h2>
       <ul>
-        <li>Row spacers, 18 (right bay 4 gaps x 2 frame lines x 2, left bay 1 gap x 2). <s>24</s></li>
-        <li>Beam safety clips, 32 (2 per beam end). <s>52</s></li>
-        <li>3/4 in plywood, ~8 sheets 4x8. <s>11</s></li>
-        <li>Stairs, 8 ft rise, about 36 in wide, a 9.5 ft run.</li>
+        <li>Row spacers, 18 (right bay 4 gaps x 2 frame lines x 2, left bay 1 gap x 2).</li>
+        <li>Beam safety clips, 32 (2 per beam end). We asked the seller to include any clips.</li>
+        <li>3/4 in plywood, ~8 sheets 4x8.</li>
+        <li>Stairs, 8 ft rise, about 36 in wide, a 9.5 ft run. Plan: a used set, about $400.</li>
         <li>Self-closing gate at the stair top; safety rail or netting on the open deck edges.</li>
-        <li>Floor anchors, 24 (2 per upright, only if ReadySpaces allows drilling). <s>30</s></li>
+        <li>Floor anchors, 24 (2 per upright, only if ReadySpaces allows drilling).</li>
       </ul>
     </section>
 
     <section class="warn">
-      <h2>Measure today, then check</h2>
+      <h2>Before building, check</h2>
       <ul>
-        <li><b>Tape these:</b> unit width at the back; how far ReadySpaces' racking sticks out from the left and back walls (I used 2 ft); the entrance opening and where it starts from the front corner; where the black door starts and ends along the right wall; the height of the lowest roof joist or sprinkler.</li>
+        <li><b>How to get onto the long right part of the deck.</b> The uprights are braced all the way to 16 ft, so the middle line of frames is a wall above the deck. From the top of the stairs you reach only the back-left part (about 62 sq ft). The long right part (about 161 sq ft) needs its own way up at its front edge, for example a steep ship's ladder or a rolling warehouse ladder, with a gate in the guardrail. The "Top of the stairs" picture shows it.</li>
+        <li><b>Tape these:</b> unit width at the back; how far ReadySpaces' racking sticks out from the left and back walls (the plan uses 2 ft); the entrance opening and where it starts from the front corner; where the black door starts and ends along the right wall; the height of the lowest roof joist or sprinkler.</li>
         <li>Do not bolt to, hang from or load ReadySpaces' wall racking. It holds the partitions. Ask Brett before anything touches it.</li>
         <li>Ask Brett whether drilling the floor for anchors is allowed, and whether a deck at 8 ft is allowed at all (alterations, sprinklers, permit).</li>
         <li>Wire decking is rated for boxes, not people. Plywood over it is the minimum; a deck people walk on normally needs an engineer's sign-off and a building permit in Massachusetts.</li>
@@ -303,9 +384,42 @@ function toggle(id,obj){const b=document.getElementById(id);b.addEventListener('
 toggle('t-ply',ply); toggle('t-box',boxes); toggle('t-wall',walls);
 setView('v-iso');
 
-function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+// A hidden canvas has no size; skip until it is shown, then the observer fires again.
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
 const ro=new ResizeObserver(resize); ro.observe(canvas); resize();
-(function loop(){controls.update();renderer.render(scene,cam);requestAnimationFrame(loop);})();
+// Draw only while the 3D tab is open, so the hidden model does not use the phone's battery.
+(function loop(){if(canvas.clientWidth){controls.update();renderer.render(scene,cam);}requestAnimationFrame(loop);})();
+}
+</script>
+<script>
+// View tabs. Each tab except "live" swaps the still picture, its link and its caption;
+// "live" hides the picture and shows the three.js model instead.
+{
+const SHOTS={
+ hero:{src:'img/e2/hero.jpg',alt:'Rendered overview of unit E2 from above the front right corner, with the L-shaped deck of blue uprights and gold beams along the right wall and across the back',
+  cap:"Overview with the front and right walls cut away. Blue and gold is the racking we bought; teal and orange is ReadySpaces' wall racking. Tap the picture to see it full size."},
+ entrance:{src:'img/e2/entrance.jpg',alt:'Rendered view from just inside the entrance doors, looking across the walkway to the stairs and the deck',
+  cap:'Standing inside the entrance doors. The deck stays clear of the doors, with a walkway to the front of the room.'},
+ under:{src:'img/e2/under.jpg',alt:'Rendered view from the front of the lane under the deck, with the Tajima placeholder and a figure for scale',
+  cap:'In the lane under the deck: about 7.6 ft of headroom for the Tajima. The figure is 5 ft 9 in tall.'},
+ deck:{src:'img/e2/deck.jpg',alt:'Raised view of the stair top: a figure stands on the back-left part of the deck, with braced blue frames and netting between it and the long right part',
+  cap:'The stairs land on the back-left part of the deck. The braced frames to the right stand between it and the long right part, so that part needs its own way up (see the checks below).'},
+ plan:{src:'img/e2/plan.jpg',alt:'Rendered plan of unit E2 from above, labelled with the deck, the Tajima lane, the stairs, the doors and the packing table',
+  cap:'From above, with the main sizes. All sizes are estimates until the room is taped.'}
+};
+const tabs=[...document.querySelectorAll('.tabs button')];
+const fig=document.getElementById('shot'),img=document.getElementById('shot-img'),
+      link=document.getElementById('shot-a'),cap=document.getElementById('shot-cap'),live=document.getElementById('live');
+// show(): marks the pressed tab and shows either the picture or the live model.
+function show(name){
+ tabs.forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.shot===name)));
+ const isLive=name==='live';
+ live.hidden=!isLive; fig.hidden=isLive;
+ if(!isLive){const s=SHOTS[name];img.src=s.src;img.alt=s.alt;link.href=s.src;cap.textContent=s.cap;}
+}
+tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.shot)));
+// Warm the browser cache with the other pictures once the page has loaded, so tabs switch fast.
+addEventListener('load',()=>Object.values(SHOTS).forEach(s=>{const i=new Image();i.src=s.src;}));
 }
 </script>
 </body></html>
