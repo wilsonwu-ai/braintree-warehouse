@@ -49,7 +49,8 @@ ul{margin:0;padding-left:18px} li{margin:3px 0}
 .small{font-size:13px;color:var(--muted)}
 s{color:var(--muted)}
 
-/* v3 (Dec 13): still pictures rendered in Blender sit in the stage; the live model is one tab. */
+/* v3 (Dec 13): still pictures rendered in Blender sit in the stage as tabs.
+   Dec 15: the live 3D model is the first tab and the view the page opens on, as it was before Dec 13. */
 .tabs{background:#1a2438}
 .shot{margin:0;background:#0f1726}
 .shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#0f1726}
@@ -84,19 +85,19 @@ table{table-layout:auto;max-width:100%}
 
 <div class="wrap">
   <div class="stage">
-    <div class="bar tabs" role="toolbar" aria-label="Pictures of the plan">
-      <button data-shot="hero" aria-pressed="true">Overview</button>
+    <div class="bar tabs" role="toolbar" aria-label="Views of the plan">
+      <button data-shot="live" aria-pressed="true">3D model</button>
+      <button data-shot="hero" aria-pressed="false">Overview</button>
       <button data-shot="entrance" aria-pressed="false">From the doors</button>
       <button data-shot="under" aria-pressed="false">Under the deck</button>
       <button data-shot="deck" aria-pressed="false">Top of the stairs</button>
       <button data-shot="plan" aria-pressed="false">Plan with sizes</button>
-      <button data-shot="live" aria-pressed="false">Spin it in 3D</button>
     </div>
-    <figure class="shot" id="shot">
+    <figure class="shot" id="shot" hidden>
       <a id="shot-a" href="img/e2/hero.jpg" target="_blank" rel="noopener"><img id="shot-img" src="img/e2/hero.jpg" width="1600" height="1000" alt="Rendered overview of unit E2 from above the front right corner, with the L-shaped deck of blue uprights and gold beams along the right wall and across the back"></a>
       <figcaption id="shot-cap">Overview with the front and right walls cut away. Blue and gold is the racking we bought; teal and orange is ReadySpaces' wall racking. Tap the picture to see it full size.</figcaption>
     </figure>
-    <div id="live" hidden>
+    <div id="live">
       <canvas id="c" aria-label="3D model of unit E2 with the racking deck"></canvas>
       <div class="bar" role="toolbar" aria-label="3D view controls">
         <button id="v-iso" aria-pressed="true">3/4 view</button>
@@ -420,12 +421,16 @@ setView('v-iso');
 // A hidden canvas has no size; skip until it is shown, then the observer fires again.
 function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
 const ro=new ResizeObserver(resize); ro.observe(canvas); resize();
-// Draw only while the 3D tab is open, so the hidden model does not use the phone's battery.
-(function loop(){if(canvas.clientWidth){controls.update();renderer.render(scene,cam);}requestAnimationFrame(loop);})();
+// Draw only while the 3D view is open and on screen, so the model does not use the phone's battery
+// when another tab is chosen or the page has been scrolled past it.
+let onScreen=true;
+if('IntersectionObserver' in window){new IntersectionObserver(es=>{onScreen=es[es.length-1].isIntersecting;}).observe(canvas);}
+(function loop(){if(canvas.clientWidth&&onScreen){controls.update();renderer.render(scene,cam);}requestAnimationFrame(loop);})();
 }
 </script>
 <script>
-// View tabs. Each tab except "live" swaps the still picture, its link and its caption;
+// View tabs. The page opens on "live" (the HTML starts with the picture hidden).
+// Each tab except "live" swaps the still picture, its link and its caption;
 // "live" hides the picture and shows the three.js model instead.
 {
 const SHOTS={

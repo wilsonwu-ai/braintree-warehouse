@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Braintree Unit: E2</title>
-<meta name="description" content="The warehouse room we are taking at ReadySpaces Braintree (E2): what it costs, photos, tenant reviews and what happens next.">
+<meta name="description" content="Our warehouse room at ReadySpaces Braintree (E2): what it costs, photos, tenant reviews, the racking plan and what happens next.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="We're taking E2 in Braintree">
-<meta property="og:description" content="The warehouse room we are taking at ReadySpaces Braintree (E2): what it costs, photos, tenant reviews and what happens next.">
+<meta property="og:title" content="We're in E2 in Braintree">
+<meta property="og:description" content="Our warehouse room at ReadySpaces Braintree (E2): what it costs, photos, tenant reviews, the racking plan and what happens next.">
 <meta property="og:url" content="https://wilsonwu-ai.github.io/braintree-warehouse/">
 <meta property="og:image" content="https://wilsonwu-ai.github.io/braintree-warehouse/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -144,8 +144,6 @@ h1{font-size:clamp(2.3rem,8vw,4rem);margin-top:10px}
 .legend li{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:99px;font-weight:800;background:var(--surface);border:1.5px solid var(--line-strong)}
 .legend .sw{width:22px;height:22px;border-radius:7px;flex:none}
 .lg-e2 .sw{background:var(--c-e2)}
-.lg-d6 .sw{background:var(--c-d6)}
-.lg-b6 .sw{background:var(--c-b6)}
 .gloss{margin-top:8px;font-size:.85rem;color:var(--ink-3)}
 
 /* ---------- answer box ---------- */
@@ -191,8 +189,6 @@ h1{font-size:clamp(2.3rem,8vw,4rem);margin-top:10px}
 .plan .ctx-lbl text{font-size:26px;font-weight:700;fill:var(--ctx-text)}
 .plan .u-shape{stroke-width:6;stroke-linejoin:round}
 .plan .u-e2 .u-shape{fill:var(--c-e2-fill);stroke:var(--c-e2)}
-.plan .u-d6 .u-shape{fill:var(--c-d6-fill);stroke:var(--c-d6-line)}
-.plan .u-b6 .u-shape{fill:var(--c-b6-fill);stroke:var(--c-b6)}
 .plan .wall{fill:none;stroke:var(--wall);stroke-width:7;stroke-linejoin:miter;stroke-linecap:square}
 .plan .door{fill:var(--door-faint);stroke:none}
 .plan .door.door-1{fill:var(--gold);stroke:var(--ink);stroke-width:3}
@@ -208,26 +204,16 @@ h1{font-size:clamp(2.3rem,8vw,4rem);margin-top:10px}
 .plan .route-key{fill:none;stroke:var(--ink);stroke-width:7;stroke-dasharray:14 10}
 .plan .route{fill:none;stroke-width:7;stroke-linejoin:round;stroke-linecap:butt}
 .plan .r-e2{stroke:var(--c-e2);stroke-dasharray:var(--p4) 14 130}
-.plan .r-d6{stroke:var(--c-d6-line);stroke-dasharray:var(--p4) var(--p4) var(--p4) var(--p4) var(--p4) var(--p4) 14 610}
-.plan .r-b6{stroke:var(--c-b6);stroke-dasharray:var(--p4) var(--p4) var(--p4) var(--p4) var(--p4) var(--p4) var(--p4) var(--p4) var(--p4) var(--p4) 14 10 14 10 14 1042}
 .plan .box{stroke:var(--halo);stroke-width:3}
 .plan .box-e2{fill:var(--c-e2);transform:translate(802px,1240px)}
-.plan .box-d6{fill:var(--c-d6);transform:translate(825px,811px)}
-.plan .box-b6{fill:var(--c-b6);transform:translate(897px,469px)}
 .plan .flag-bg{stroke:var(--halo);stroke-width:4;stroke-linejoin:round}
 .plan .flag-tx{font-size:32px;font-weight:800;text-anchor:middle}
 .plan .f-e2 .flag-bg{fill:var(--c-e2)}
-.plan .f-d6 .flag-bg{fill:var(--c-d6)}
-.plan .f-b6 .flag-bg{fill:var(--c-b6)}
 .plan .f-e2 .flag-tx{fill:var(--c-e2-on)}
-.plan .f-d6 .flag-tx{fill:var(--c-d6-on)}
-.plan .f-b6 .flag-tx{fill:var(--c-b6-on)}
 
 /* ---------- unit cards ---------- */
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.cards{display:grid;grid-template-columns:minmax(0,560px);gap:16px;align-items:start}
 .card{--c:var(--c-e2);--c-on:var(--c-e2-on);--c-soft:var(--c-e2-soft);--c-line:var(--c-e2);display:flex;flex-direction:column;gap:12px;background:var(--surface);border:1.5px solid var(--line-strong);border-top:8px solid var(--c-line);border-radius:16px;padding:16px}
-.c-d6{--c:var(--c-d6);--c-on:var(--c-d6-on);--c-soft:var(--c-d6-soft);--c-line:var(--c-d6-line)}
-.c-b6{--c:var(--c-b6);--c-on:var(--c-b6-on);--c-soft:var(--c-b6-soft);--c-line:var(--c-b6)}
 .card-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .badge-u{font-family:var(--font-display);font-weight:800;font-size:1.9rem;line-height:1;padding:6px 14px 7px;border-radius:12px;background:var(--c);color:var(--c-on)}
 .size{font-weight:700;font-size:1.05rem;color:var(--ink-2)}
@@ -268,9 +254,7 @@ h1{font-size:clamp(2.3rem,8vw,4rem);margin-top:10px}
 .chart .axis{stroke:var(--line-strong);stroke-width:2;fill:none}
 .chart .ref{stroke:var(--ink);stroke-width:2.5;stroke-dasharray:7 5}
 .chart .bar-e2{fill:var(--c-e2)}
-.chart .bar-b6{fill:var(--c-b6)}
 .chart .quoted,.chart .ghost{fill-opacity:.4}
-.chart .bar-d6{fill:url(#hatch);stroke:var(--c-d6-line);stroke-width:2.5}
 .chart .hatch-bg{fill:var(--hatch-bg)}
 .chart .hatch-ln{fill:var(--hatch-ln)}
 .take{margin-top:12px;font-size:1.02rem;max-width:52rem}
@@ -437,28 +421,16 @@ html.lb-open{overflow:hidden}
   @keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
   @keyframes dash-e2{from{stroke-dashoffset:120}to{stroke-dashoffset:0}}
-  @keyframes dash-d6{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
-  @keyframes dash-b6{from{stroke-dashoffset:1032}to{stroke-dashoffset:0}}
   @keyframes go-e2{0%{transform:translate(738px,1296px)}46.667%{transform:translate(738px,1240px)}100%{transform:translate(802px,1240px)}}
-  @keyframes go-d6{0%{transform:translate(710px,1296px)}80.833%{transform:translate(710px,811px)}100%{transform:translate(825px,811px)}}
-  @keyframes go-b6{0%{transform:translate(692px,1296px)}74.516%{transform:translate(692px,527px)}94.38%{transform:translate(897px,527px)}100%{transform:translate(897px,469px)}}
 
   .play .wall{stroke-dasharray:100;stroke-dashoffset:100;animation:draw 1.7s cubic-bezier(.65,.05,.3,1) .1s both}
   .play .ctx,.play .key{animation:fade 1.1s ease-out .6s both}
   .play .doors{animation:fade .8s ease-out 1s both}
   .play .u-e2{animation:light .8s ease-out 1.6s both}
-  .play .u-d6{animation:light .8s ease-out 2s both}
-  .play .u-b6{animation:light .8s ease-out 2.4s both}
   .play .f-e2{animation:pop .55s cubic-bezier(.2,.9,.3,1.15) 1.75s both}
-  .play .f-d6{animation:pop .55s cubic-bezier(.2,.9,.3,1.15) 2.15s both}
-  .play .f-b6{animation:pop .55s cubic-bezier(.2,.9,.3,1.15) 2.55s both}
   .play .amen{animation:fade .6s ease-out both;animation-delay:calc(2.2s + var(--i,0) * .12s)}
   .play .r-e2{animation:dash-e2 .4s linear 3.4s both}
-  .play .r-d6{animation:dash-d6 2s linear 3.4s both}
-  .play .r-b6{animation:dash-b6 3.44s linear 3.4s both}
   .play .box-e2{animation:go-e2 .4s linear 3.4s both,fade .12s linear 3.4s both}
-  .play .box-d6{animation:go-d6 2s linear 3.4s both,fade .12s linear 3.4s both}
-  .play .box-b6{animation:go-b6 3.44s linear 3.4s both,fade .12s linear 3.4s both}
 
   .play .bar{transform-box:fill-box;transform-origin:0 50%;animation:grow .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.15s + var(--i,0) * .14s)}
   .play .vl{animation:fade .4s ease-out both;animation-delay:calc(.8s + var(--i,0) * .14s)}
@@ -586,13 +558,11 @@ html.lb-open{overflow:hidden}
   <!-- 1. title block -->
   <div class="hero">
     <p class="eyebrow">ReadySpaces Braintree &middot; 530 West St</p>
-    <h1>We're taking E2</h1>
-    <p class="lede">We are renting a room inside a shared warehouse in Braintree. We looked at three rooms and picked E2, the one right beside the garage door. ReadySpaces would not give a discount, so we pay the quoted price.</p>
-    <p class="status"><span class="chip">Update, Dec 13</span><span>We moved in on Dec&nbsp;7. The racking for a storage deck is bought for $1,950, and pickup is planned for Tuesday, Dec&nbsp;15. <a href="racking.html">See the plan in pictures</a>.</span></p>
-    <ul class="legend" aria-label="The three rooms">
+    <h1>We're in E2</h1>
+    <p class="lede">We rent E2, a private room right beside the garage door inside a shared warehouse in Braintree. The license is signed and paid. ReadySpaces would not give a discount, so we pay the quoted price.</p>
+    <p class="status"><span class="chip">Update, Dec 13</span><span>We moved in on Dec&nbsp;7. The racking for a storage deck is bought for $1,950, and pickup is planned for Tuesday, Dec&nbsp;15. <a href="racking.html">See the racking plan in 3D</a>.</span></p>
+    <ul class="legend" aria-label="Our room">
       <li class="lg-e2"><span class="sw"></span>E2 &middot; 550 sf</li>
-      <li class="lg-d6"><span class="sw"></span>D6 &middot; 650 sf</li>
-      <li class="lg-b6"><span class="sw"></span>B6 &middot; 400 sf</li>
     </ul>
     <p class="gloss">sf means square feet.</p>
     <figure class="photo-card">
@@ -613,10 +583,8 @@ html.lb-open{overflow:hidden}
     </div>
     <div class="ans-switch">
       <span class="chip alt">What changed</span>
-      <p><b>No discount.</b> We asked for 10% off (<span class="num">$1,517.67</span>/mo) in return for a 24-month term. ReadySpaces said no to any discount on these rooms for now.</p>
-      <p class="small">So we are not signing up for 24 months. We asked for ReadySpaces' standard term instead; Wilson signed the license agreement on Nov&nbsp;10.</p>
-      <p class="small">Brett offered to put us on the waitlist for a room that may open up away from the loading area, at a lower price per square foot. We chose E2, right at the garage door.</p>
-      <p class="note small"><span class="mk warn" aria-hidden="true">!</span><span>D6 is off the table: ReadySpaces never gave it a price.</span></p>
+      <p><b>No discount.</b> We asked for 10% off (<span class="num">$1,517.67</span>/mo) in return for a 24-month term. ReadySpaces said no to any discount for now.</p>
+      <p class="small">So we did not sign up for 24 months. We asked for ReadySpaces' standard term instead; Wilson signed the license agreement on Nov&nbsp;10 and made the first payment on Nov&nbsp;11.</p>
     </div>
   </section>
 
@@ -690,10 +658,6 @@ html.lb-open{overflow:hidden}
         <figcaption><b>An empty room before move-in:</b> metal walls on steel frames, open above to the roof, concrete floor.</figcaption>
       </figure>
       <figure class="tile" data-rv>
-        <a href="img/unit-b6.jpg" aria-haspopup="dialog"><img src="img/unit-b6.jpg" width="761" height="571" loading="lazy" decoding="async" alt="Looking into B6 from above: a bare room with a concrete floor and corrugated metal walls on green steel frames."></a>
-        <figcaption><b>Inside B6,</b> one of the three rooms we looked at (photo from ReadySpaces' B6 listing).</figcaption>
-      </figure>
-      <figure class="tile" data-rv>
         <a href="img/break-room.jpg" aria-haspopup="dialog"><img src="img/break-room.jpg" width="942" height="627" loading="lazy" decoding="async" alt="The break room: two vending machines for cold drinks and snacks, a plant, and round white tables with gray chairs."></a>
         <figcaption><b>Break room.</b> A tenant review says the kitchen has coffee and a fridge.</figcaption>
       </figure>
@@ -717,8 +681,8 @@ html.lb-open{overflow:hidden}
   <section class="sec" aria-labelledby="plan-h">
     <div class="sec-head">
       <div>
-        <h2 id="plan-h">Where the three rooms sit</h2>
-        <p class="sub">We picked E2, right at the garage door. D6 and B6 are deeper inside, so every box would travel further.</p>
+        <h2 id="plan-h">Where E2 sits</h2>
+        <p class="sub">E2 is on the front wall, right beside drive-in door 1, so boxes come straight in from the garage door.</p>
       </div>
       <button type="button" class="replay" id="replay" aria-label="Replay the floor plan animation">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg>
@@ -728,7 +692,7 @@ html.lb-open{overflow:hidden}
 
     <div class="plan-card" id="plan-card">
       <div class="plan-scroll" id="plan-scroll" tabindex="0" role="region" aria-label="Floor plan. Scrolls sideways on small screens.">
-        <svg id="plan" class="plan play" viewBox="40 40 1840 1360" role="img" aria-label="Floor plan of the ReadySpaces Braintree building. E2 sits on the front wall right beside drive-in door 1. D6 is in the middle of the building and B6 is inside toward the top middle, so a box has to travel further to reach them. Shared spaces shown: break room and kitchen, restrooms, conference room, mail room, lobby and forklift area.">
+        <svg id="plan" class="plan play" viewBox="40 40 1840 1360" role="img" aria-label="Floor plan of the ReadySpaces Braintree building. E2 sits on the front wall right beside drive-in door 1. Shared spaces shown: break room and kitchen, restrooms, conference room, mail room, lobby and forklift area.">
 
           <!-- other units, faint -->
           <g class="ctx">
@@ -820,17 +784,8 @@ html.lb-open{overflow:hidden}
             <rect x="1230" y="1085" width="53" height="42"/>
           </g>
 
-          <!-- faint neighbour names so D6 and B6 are easy to place -->
-          <g class="ctx ctx-lbl">
-            <text x="817" y="743" text-anchor="middle">D5</text>
-            <text x="770" y="905" text-anchor="middle">D7</text>
-            <text x="780" y="472" text-anchor="middle">B7</text>
-          </g>
-
-          <!-- the three highlighted rooms -->
+          <!-- our room, highlighted -->
           <g class="unit u-e2"><path class="u-shape" d="M730 1148 H830 V1300 H766 V1252 L730 1226 Z"/></g>
-          <g class="unit u-d6"><rect class="u-shape" x="722" y="770" width="191" height="82"/></g>
-          <g class="unit u-b6"><rect class="u-shape" x="838" y="420" width="117" height="85"/></g>
 
           <!-- building outline: draws itself -->
           <path class="wall" pathLength="100" d="M528 107 H1440 V55 H1510 V107 H1738 V1300 H528 V855 H78 V410 H528 Z"/>
@@ -900,45 +855,33 @@ html.lb-open{overflow:hidden}
             <text class="al halo" x="-42" y="10" text-anchor="end">Forklift area</text>
           </g></g>
 
-          <!-- loading paths from drive-in door 1 (drawn for the picture, not measured) -->
-          <path class="route r-b6" d="M692 1296 V527 H897 V469"/>
-          <path class="route r-d6" d="M710 1296 V811 H825"/>
+          <!-- loading path from drive-in door 1 into E2 (drawn for the picture, not measured) -->
           <path class="route r-e2" d="M738 1296 V1240 H802"/>
-          <rect class="box box-b6" x="-8" y="-8" width="16" height="16" rx="3"/>
-          <rect class="box box-d6" x="-8" y="-8" width="16" height="16" rx="3"/>
           <rect class="box box-e2" x="-8" y="-8" width="16" height="16" rx="3"/>
 
-          <!-- room labels -->
+          <!-- room label -->
           <g class="flag f-e2">
             <path class="flag-bg" d="M788 1328 L800 1308 L812 1328 H998 a12 12 0 0 1 12 12 V1368 a12 12 0 0 1 -12 12 H788 a12 12 0 0 1 -12 -12 V1340 a12 12 0 0 1 12 -12 Z"/>
             <text class="flag-tx" x="893" y="1365">E2 &middot; 550 sf</text>
           </g>
-          <g class="flag f-d6">
-            <path class="flag-bg" d="M941 785 H1151 a12 12 0 0 1 12 12 V825 a12 12 0 0 1 -12 12 H941 a12 12 0 0 1 -12 -12 V822 L915 811 L929 800 V797 a12 12 0 0 1 12 -12 Z"/>
-            <text class="flag-tx" x="1046" y="822">D6 &middot; 650 sf</text>
-          </g>
-          <g class="flag f-b6">
-            <path class="flag-bg" d="M983 436 H1193 a12 12 0 0 1 12 12 V476 a12 12 0 0 1 -12 12 H983 a12 12 0 0 1 -12 -12 V473 L957 462 L971 451 V448 a12 12 0 0 1 12 -12 Z"/>
-            <text class="flag-tx" x="1088" y="473">B6 &middot; 400 sf</text>
-          </g>
         </svg>
       </div>
       <p class="hint">Swipe sideways to see the whole plan.</p>
-      <p class="cap">Traced roughly to scale from the ReadySpaces floor plan (Rev C6). The dashed lines are only a picture of a box coming in through the drive-in door, not a measured route. A drive-in door is a garage-style door a vehicle can enter. Dock doors are loading doors at truck-bed height.</p>
-      <p class="sr">E2: front wall, beside drive-in door 1. D6: middle of the building, between D5 and D7. B6: inside, top middle, next to B7.</p>
+      <p class="cap">Traced roughly to scale from the ReadySpaces floor plan (Rev C6). The dashed line is only a picture of a box coming in through the drive-in door, not a measured route. A drive-in door is a garage-style door a vehicle can enter. Dock doors are loading doors at truck-bed height.</p>
+      <p class="sr">E2: front wall, beside drive-in door 1.</p>
     </div>
   </section>
 
   <!-- 4. unit cards -->
   <section class="sec" aria-labelledby="cards-h">
     <div class="sec-head"><div>
-      <h2 id="cards-h">What each room costs</h2>
-      <p class="sub">The prices on ReadySpaces' written quote. We asked for a discount and ReadySpaces said no, so the quoted price is what we pay. The quoted prices match the asking prices on a public listing site (WareCRE).</p>
+      <h2 id="cards-h">What E2 costs</h2>
+      <p class="sub">The price on ReadySpaces' written quote. We asked for a discount and ReadySpaces said no, so the quoted price is what we pay. It matches the asking price on a public listing site (WareCRE).</p>
     </div></div>
     <div class="cards">
 
       <article class="card c-e2">
-        <div class="card-h"><span class="badge-u">E2</span><span class="size num">550 sf</span><span class="tag">Our pick</span></div>
+        <div class="card-h"><span class="badge-u">E2</span><span class="size num">550 sf</span><span class="tag">Our room</span></div>
         <p class="where">Front wall, right beside the drive-in door.</p>
         <p class="avail"><svg class="avail-ic" viewBox="-20 -20 40 40" aria-hidden="true"><use href="#g-cal" class="ic"/></svg><span>Open from Nov 27, 2026 <span class="avail-src">(ReadySpaces' website)</span>. Our move-in: Dec 7.</span></p>
         <div>
@@ -951,33 +894,6 @@ html.lb-open{overflow:hidden}
           <div><dt>ReadySpaces' answer</dt><dd>No discount</dd></div>
         </dl>
         <p class="note"><span class="mk ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Good.</b> Right at the garage door, so boxes travel the least.</span></p>
-        <p class="note"><span class="mk warn" aria-hidden="true">!</span><span><b>Watch out.</b> Costs more per sf than B6 ($3.07 vs $2.55).</span></p>
-      </article>
-
-      <article class="card c-d6">
-        <div class="card-h"><span class="badge-u">D6</span><span class="size num">650 sf</span><span class="tag">Never priced</span></div>
-        <p class="where">Middle of the building, between D5 and D7.</p>
-        <p class="avail"><span class="mk warn" aria-hidden="true">!</span><span>Not listed as available on the website (checked Nov 2)</span></p>
-        <div>
-          <p class="lab">Quoted</p>
-          <p class="price"><span class="big na">Never quoted</span></p>
-          <p class="psf">Brett never gave D6 a price, so it is out.</p>
-        </div>
-        <p class="note"><span class="mk ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Good.</b> The biggest room: 100 more sf than E2.</span></p>
-        <p class="note"><span class="mk warn" aria-hidden="true">!</span><span><b>Watch out.</b> Never priced, and it sits inside, so boxes would travel further than to E2.</span></p>
-      </article>
-
-      <article class="card c-b6">
-        <div class="card-h"><span class="badge-u">B6</span><span class="size num">400 sf</span><span class="tag">Lowest price</span></div>
-        <p class="where">Inside the building, top middle, next to B7. No door of its own on the outside wall.</p>
-        <p class="avail"><svg class="avail-ic" viewBox="-20 -20 40 40" aria-hidden="true"><use href="#g-cal" class="ic"/></svg><span>Open from Nov 5, 2026 <span class="avail-src">(ReadySpaces' website)</span></span></p>
-        <div>
-          <p class="lab">Quoted</p>
-          <p class="price"><span class="big num">$1,020.60</span><span class="per">/mo</span></p>
-          <p class="psf num">$2.55 per sf per month</p>
-        </div>
-        <p class="note"><span class="mk ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Good.</b> Lowest rent on the quote, and lowest per sf.</span></p>
-        <p class="note"><span class="mk warn" aria-hidden="true">!</span><span><b>Watch out.</b> The smallest room, and deep inside: every box travels further.</span></p>
       </article>
 
     </div>
@@ -990,8 +906,8 @@ html.lb-open{overflow:hidden}
       <p class="sub">Monthly cost. Every bar uses one scale that starts at $0.</p>
     </div></div>
     <div class="chart-card" id="chart-card">
-      <svg id="chart" class="chart play" viewBox="0 0 640 236" role="img" aria-label="Bar chart of monthly cost on one scale starting at zero dollars. E2 at the quoted price, which is what we pay, is $1,686.30. E2 with the 10% off we asked for would have been $1,517.67, but ReadySpaces said no. B6, the smaller room, is quoted at $1,020.60.">
-        <path class="axis" d="M16 18 V200 H516"/>
+      <svg id="chart" class="chart play" viewBox="0 0 640 180" role="img" aria-label="Bar chart of monthly cost on one scale starting at zero dollars. E2 at the quoted price, which is what we pay, is $1,686.30. E2 with the 10% off we asked for would have been $1,517.67, but ReadySpaces said no.">
+        <path class="axis" d="M16 18 V144 H516"/>
 
         <text class="rl" x="24" y="36">E2, what we pay (the quoted price)</text>
         <rect class="bar bar-e2" style="--i:0" x="16" y="44" width="468.42" height="28" rx="4"/>
@@ -1001,12 +917,8 @@ html.lb-open{overflow:hidden}
         <rect class="bar bar-e2 ghost" style="--i:1" x="16" y="100" width="421.58" height="28" rx="4"/>
         <text class="vl" style="--i:1" x="447.6" y="120">$1,517.67</text>
 
-        <text class="rl" x="24" y="148">B6, the smaller room, as quoted</text>
-        <rect class="bar bar-b6 ghost" style="--i:2" x="16" y="156" width="283.5" height="28" rx="4"/>
-        <text class="vl" style="--i:2" x="309.5" y="176">$1,020.60</text>
-
-        <text class="scale-t" x="16" y="226" text-anchor="middle">$0</text>
-        <text class="scale-t" x="266" y="226" text-anchor="middle">dollars per month, one scale for every bar</text>
+        <text class="scale-t" x="16" y="170" text-anchor="middle">$0</text>
+        <text class="scale-t" x="266" y="170" text-anchor="middle">dollars per month, one scale for every bar</text>
       </svg>
     </div>
     <p class="take">At the quoted price, E2 costs <b class="num">$1,686.30</b> a month, or <b class="num">$20,235.60</b> a year.</p>
@@ -1188,7 +1100,7 @@ html.lb-open{overflow:hidden}
       <li><span class="qm">1</span><div><b>An L-shaped deck of about 223 sq ft.</b> The walls between units hang on ReadySpaces' own racking, the entrance is on the left wall and a second door sits on the right wall, so the deck keeps clear of all three. The Tajima works in a lane under the deck.</div></li>
       <li><span class="qm">2</span><div><b>Still to check:</b> tape measurements of the room, and what ReadySpaces allows (drilling the floor, a deck at 8 ft). The 3D pictures also show that the stairs reach only the back-left part of the deck, so the long right part needs its own way up. The plan page compares a ship's ladder and a rolling ladder for it.</div></li>
     </ul>
-    <a class="btn" href="racking.html">See the plan: pictures, build steps and 3D</a>
+    <a class="btn" href="racking.html">Open the 3D model</a>
   </section>
 
   <!-- 7. next steps -->
@@ -1227,7 +1139,7 @@ html.lb-open{overflow:hidden}
 <dialog id="lb" class="lb" aria-label="Photo viewer">
   <div class="lb-card">
     <div class="lb-top">
-      <span class="lb-count" id="lb-count">1 of 8</span>
+      <span class="lb-count" id="lb-count">1 of 7</span>
       <button type="button" class="lb-btn" id="lb-close" aria-label="Close photo viewer" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Close</button>
     </div>
     <img class="lb-img" id="lb-img" alt="Selected photo" width="808" height="538">
